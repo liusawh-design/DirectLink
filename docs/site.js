@@ -4,15 +4,21 @@ for (const link of menu.querySelectorAll('a')) {
     try { localStorage.setItem('site-lang', link.lang) } catch {}
   })
 }
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) menu.open = false
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.open) {
-    menu.open = false
-    menu.querySelector('summary').focus()
-  }
-})
+const navigation = document.querySelector('.mobile-menu')
+for (const panel of [menu, navigation]) {
+  document.addEventListener('click', event => {
+    if (!panel.contains(event.target) || event.target.closest('a')) panel.open = false
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.open) {
+      panel.open = false
+      panel.querySelector('summary').focus()
+    }
+  })
+  panel.addEventListener('focusout', event => {
+    if (event.relatedTarget && !panel.contains(event.relatedTarget)) panel.open = false
+  })
+}
 const figure = document.querySelector('figure')
 const button = figure.querySelector('button')
 const titles = Array.from(document.querySelectorAll('#guide h3'), el => el.textContent)

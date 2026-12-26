@@ -1,10 +1,22 @@
-# DirectLink · v0.3.0
+# DirectLink · v0.4.0
 
 [Website](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 View or control a Windows PC from a phone or another computer on the same trusted LAN. The PC serves the pairing page. WebRTC carries the screen and input directly between devices. No account or cloud relay is required.
 
-[Download for Windows x64 (unsigned beta)](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [Release notes](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+[Download for Windows x64 (unsigned beta)](https://github.com/liusawh-design/DirectLink/releases/download/v0.4.0/DirectLink.exe) · [Release notes](https://github.com/liusawh-design/DirectLink/releases/tag/v0.4.0)
+
+<a name="preview"></a>
+
+## Preview
+
+The Windows app separates network selection, invitations and history. Read the invitation code in two groups of four and compare the confirmation code in two groups of three. In the browser, permissions and Disconnect stay at the top, with trackpad, keyboard and remote controls at the bottom.
+
+<img src="screenshots/v04/pc-en-home.jpg" width="400" alt="This device"> <img src="screenshots/v04/pc-en-confirm.jpg" width="400" alt="Approval">
+
+<img src="screenshots/v04/web-en-pair.jpg" width="156" alt="Pairing"> <img src="screenshots/v04/web-en-confirm.jpg" width="156" alt="Confirmation"> <img src="screenshots/v04/web-en-remote.jpg" width="156" alt="Remote"> <img src="screenshots/v04/web-en-keyboard.jpg" width="156" alt="Keyboard"> <img src="screenshots/v04/web-en-settings.jpg" width="156" alt="More">
+
+*Screenshots use sample device data and a simulated stream. All codes are examples.*
 
 ## Phone controls and permissions
 
@@ -48,6 +60,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 .\.venv\Scripts\python.exe main.py --check
+.\.venv\Scripts\python.exe check_desktop.py
 ```
 
 ### Build a Windows executable
@@ -55,16 +68,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\Activate.ps1
 python -m pip install pyinstaller
-python -m PyInstaller --windowed --onefile --name DirectLink --add-data "client.html;." --add-data "locales;locales" --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 --hidden-import pynput._util.win32 --collect-binaries av main.py
+python -m PyInstaller --windowed --onefile --name DirectLink --icon DirectLink.ico --add-data "client.html;." --add-data "locales;locales" --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 --hidden-import pynput._util.win32 --collect-binaries av main.py
 ```
-
-<details>
-<summary>Screenshots from v0.1 · example data</summary>
-
-![Windows](screenshots/home.png)
-![QR](screenshots/invite.png)
-<img src="screenshots/mobile.png" width="320" alt="Mobile">
-
-</details>
 
 [MIT](LICENSE)

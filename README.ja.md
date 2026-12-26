@@ -1,10 +1,22 @@
-# DirectLink · v0.3.0
+# DirectLink · v0.4.0
 
 [公式サイト](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 信頼できる同一 LAN 内で、スマホや別のパソコンのブラウザーから Windows の画面を表示、操作できます。ホストがペアリングページを提供し、画面と入力は WebRTC で直接送信します。アカウントやクラウド中継は不要です。
 
-[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.4.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.4.0)
+
+<a name="preview"></a>
+
+## 画面プレビュー
+
+Windows 版でネットワーク選択、招待、接続履歴の配置を見直しました。招待コードは 4 桁ずつ、確認コードは 3 桁ずつ表示します。ブラウザー上部に権限と切断ボタン、下部にトラックパッド、キーボード、リモコンをまとめました。
+
+<img src="screenshots/v04/pc-ja-home.jpg" width="400" alt="このデバイス"> <img src="screenshots/v04/pc-ja-confirm.jpg" width="400" alt="権限の確認">
+
+<img src="screenshots/v04/web-ja-pair.jpg" width="156" alt="ペアリング"> <img src="screenshots/v04/web-ja-confirm.jpg" width="156" alt="確認コード"> <img src="screenshots/v04/web-ja-remote.jpg" width="156" alt="リモコン"> <img src="screenshots/v04/web-ja-keyboard.jpg" width="156" alt="キーボード"> <img src="screenshots/v04/web-ja-settings.jpg" width="156" alt="設定">
+
+*端末情報とコードは表示例です。映像にはテスト用の画像を使用しています。*
 
 ## スマホ操作と権限
 
@@ -48,6 +60,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 .\.venv\Scripts\python.exe main.py --check
+.\.venv\Scripts\python.exe check_desktop.py
 ```
 
 ### Windows 実行ファイルの作成
@@ -55,16 +68,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\Activate.ps1
 python -m pip install pyinstaller
-python -m PyInstaller --windowed --onefile --name DirectLink --add-data "client.html;." --add-data "locales;locales" --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 --hidden-import pynput._util.win32 --collect-binaries av main.py
+python -m PyInstaller --windowed --onefile --name DirectLink --icon DirectLink.ico --add-data "client.html;." --add-data "locales;locales" --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 --hidden-import pynput._util.win32 --collect-binaries av main.py
 ```
-
-<details>
-<summary>v0.1 の画面例</summary>
-
-![Windows](screenshots/home.png)
-![QR](screenshots/invite.png)
-<img src="screenshots/mobile.png" width="320" alt="Mobile">
-
-</details>
 
 [MIT](LICENSE)

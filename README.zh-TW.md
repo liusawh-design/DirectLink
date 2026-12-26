@@ -1,10 +1,22 @@
-# DirectLink · v0.3.0
+# DirectLink · v0.4.0
 
 [官方網站](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 在同一個可信任的區域網路，用手機或另一台電腦的瀏覽器觀看、操作 Windows 電腦。電腦自行提供配對頁面，畫面與輸入透過 WebRTC 直接傳輸，不需帳號或雲端中繼。
 
-[下載 Windows x64 測試版（未簽署）](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [版本說明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+[下載 Windows x64 測試版（未簽署）](https://github.com/liusawh-design/DirectLink/releases/download/v0.4.0/DirectLink.exe) · [版本說明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.4.0)
+
+<a name="preview"></a>
+
+## 介面預覽
+
+Windows 版重新排列了網路介面、邀請和連線記錄。8 位邀請碼每 4 位一組，6 位確認碼每 3 位一組。瀏覽器頂端顯示權限與中斷按鈕，底部集中放置觸控板、鍵盤與遙控器。
+
+<img src="screenshots/v04/pc-zh-TW-home.jpg" width="400" alt="裝置首頁"> <img src="screenshots/v04/pc-zh-TW-confirm.jpg" width="400" alt="確認權限">
+
+<img src="screenshots/v04/web-zh-TW-pair.jpg" width="156" alt="手機配對"> <img src="screenshots/v04/web-zh-TW-confirm.jpg" width="156" alt="確認碼"> <img src="screenshots/v04/web-zh-TW-remote.jpg" width="156" alt="遙控器"> <img src="screenshots/v04/web-zh-TW-keyboard.jpg" width="156" alt="鍵盤"> <img src="screenshots/v04/web-zh-TW-settings.jpg" width="156" alt="更多設定">
+
+*使用範例裝置和模擬畫面，數字僅供示範。*
 
 ## 手機操作與授權
 
@@ -48,6 +60,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v
 .\.venv\Scripts\python.exe main.py --check
+.\.venv\Scripts\python.exe check_desktop.py
 ```
 
 ### 打包 Windows 執行檔
@@ -55,16 +68,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\Activate.ps1
 python -m pip install pyinstaller
-python -m PyInstaller --windowed --onefile --name DirectLink --add-data "client.html;." --add-data "locales;locales" --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 --hidden-import pynput._util.win32 --collect-binaries av main.py
+python -m PyInstaller --windowed --onefile --name DirectLink --icon DirectLink.ico --add-data "client.html;." --add-data "locales;locales" --hidden-import pynput.keyboard._win32 --hidden-import pynput.mouse._win32 --hidden-import pynput._util.win32 --collect-binaries av main.py
 ```
-
-<details>
-<summary>v0.1 畫面與範例資料</summary>
-
-![Windows](screenshots/home.png)
-![QR](screenshots/invite.png)
-<img src="screenshots/mobile.png" width="320" alt="Mobile">
-
-</details>
 
 [MIT](LICENSE)
