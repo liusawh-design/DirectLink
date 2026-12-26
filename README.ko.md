@@ -1,10 +1,17 @@
-# DirectLink · v0.2.0
+# DirectLink · v0.3.0
 
 [공식 웹사이트](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 신뢰할 수 있는 동일한 LAN에서 휴대폰이나 다른 PC의 브라우저로 Windows 화면을 보고 조작합니다. 호스트 PC가 페어링 페이지를 제공하고 WebRTC로 화면과 입력을 직접 전송합니다. 계정이나 클라우드 중계가 필요 없습니다.
 
-[Windows x64 다운로드 (서명되지 않은 베타 버전)](https://github.com/liusawh-design/DirectLink/releases/download/v0.2.0/DirectLink.exe) · [릴리스 노트](https://github.com/liusawh-design/DirectLink/releases/tag/v0.2.0)
+[Windows x64 다운로드 (서명되지 않은 베타 버전)](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [릴리스 노트](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+
+## 휴대폰 조작 및 권한
+
+- 직접 터치 모드에서 스와이프 후 손을 떼도 클릭되지 않습니다. 두 손가락으로 확대하고 한 손가락으로 이동하세요. 터치패드는 포인터 이동, 탭 클릭, 두 손가락 스크롤을 지원합니다.
+- 마우스 메뉴에서 우클릭, 드래그, 스크롤을 선택하세요. 리모컨은 재생, 일시 정지, 음량 및 페이지 이동을 지원합니다. 동작은 플레이어와 활성 창에 따라 다릅니다. 100자를 초과한 텍스트는 전송하지 않고 보관합니다.
+- 더 보기에서 자동 화질을 선택하면 포인터를 계속 움직이거나 스크롤할 때 최대 너비가 854로 낮아지고 멈추면 1280으로 돌아옵니다. 왕복 시간은 제어 채널의 응답 시간입니다.
+- PC에서 제어 권한을 회수해도 보기 전용 공유가 유지됩니다. 재연결 후에도 보기 전용이며 제어하려면 새 연결을 승인해야 합니다. 어댑터 이름, 새로 고침 및 연결 도움말을 추가했습니다.
 
 ## 표시 언어
 

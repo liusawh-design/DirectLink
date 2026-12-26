@@ -10,22 +10,45 @@ small,p{color:#617088;line-height:1.7}h2{margin:8px 0;font-size:23px}button,inpu
 #pin{font-size:23px;letter-spacing:.14em;margin:10px 0;text-align:center}
 main button{background:#355df5;color:white;width:100%;font-weight:600;margin:6px 0}
 button:disabled{opacity:.6}#code{font-size:34px;letter-spacing:.12em;color:#355df5;font-weight:bold}
-#stage{position:fixed;inset:0;display:flex;flex-direction:column;background:#0e1425;color:white;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-nav,footer,form{display:flex;align-items:center;gap:7px;padding:7px;overflow:auto;flex:none}
-nav{font-size:13px}nav span{margin-right:auto;padding-left:8px;color:#6fe0bd}
-#stage button,select{background:#26334d;color:white;padding:10px;white-space:nowrap;font-size:14px}
-#stage #end{background:#ba324a}#stage .active{background:#355df5}
-#screen{flex:1;min-height:0;position:relative;overflow:auto;display:grid}
-video{position:absolute;width:100%;height:100%;object-fit:contain;touch-action:none;user-select:none}
-#screen.zoom video{width:200%;height:200%;touch-action:pan-x pan-y}
-[hidden]{display:none!important}form input{min-width:100px;flex:1;font-size:16px;padding:9px}
-#cancel{color:#47608c;background:#ecf1fc}footer{justify-content:safe center}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;background:#0b1121;color:white;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+[hidden]{display:none!important}
+#stage button,select{background:#24324d;color:#f9fbff;padding:9px 12px;white-space:nowrap;font-size:14px;min-height:42px}
+#stage #end{background:#a52744}#stage .active,#stage [aria-pressed=true],#stage #send{background:#385ded}
+#stage button:active{filter:brightness(1.4)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #739aff;outline-offset:-2px}
+nav,footer,.line,.keys{display:flex;align-items:center;gap:6px;flex:none}
+nav,footer{padding:7px;background:#141e33}
+nav{font-size:13px;justify-content:space-between}
+#state{color:#6fe0bd;font-weight:600;padding:0 7px 0 4px}
+#ping{margin-right:auto;font-size:11px;color:#c2d0ec;line-height:1.3}
+#ms{display:block;font-variant-numeric:tabular-nums}
+#screen{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;outline:none}
+#screen:focus-visible{box-shadow:inset 0 0 0 2px #adcaff}
+video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:auto;touch-action:none}
+#cursor{position:absolute;pointer-events:none;width:18px;height:18px;transform:translate(-50%,-50%);border:2px solid white;background:#3862f4b0;box-shadow:0 0 0 1px #151b3c,0 2px 6px #0007;border-radius:100%}
+#cursor:after{content:"";position:absolute;inset:5px;background:white;border-radius:100%}
+#waiting{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:#0c1426;text-align:center;padding:12px}
+#stage footer{overflow-x:auto;justify-content:safe center}
+#stage footer button{padding:8px 10px;flex:1 1 auto;max-width:160px;min-width:min-content;white-space:normal}
+.panel{padding:10px;background:#192640;overflow:auto;flex:none;max-height:42dvh}
+.panel p,#count{color:#c0cee9;font-size:13px;margin:4px 0 8px;line-height:1.5}
+.line{flex-wrap:wrap;justify-content:center}
+#stage .line>*{flex:1}
+#stage #remote .line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#stage #remote button{grid-column:span 2;min-height:50px;white-space:normal;font-weight:600}
+#stage #playpause{background:#3a5cf9;grid-column:span 4}
+#stage #remote [data-key]{grid-column:span 3}
+#txt{flex:1;min-width:40px;font-size:16px}
+.keys{overflow:auto;justify-content:safe center}
+#count{display:block;text-align:center}
+#count.error{color:#ffb0af}
+#cancel{color:#47608c;background:#ecf1fc}
 header{display:flex;align-items:center;gap:8px}header i{margin:0}
+@media(max-width:355px){#stage footer button{font-size:11px!important}header{gap:5px}}
 header select{margin-left:auto;background:#e9efff;color:#273f93;max-width:44%;padding:9px}
-nav,footer,form{flex-wrap:wrap;justify-content:center}
-nav span,button{white-space:nowrap}form input{flex:1 1 140px}
 @media(max-width:420px){main{margin:3vh auto;padding:14px}article{padding:20px}header{font-size:18px}}
-@media(max-height:480px){nav,footer,form{flex-wrap:nowrap;justify-content:flex-start;padding:4px}#stage button,select{padding:7px}}
+@media(max-width:395px){#stage footer button{padding:7px 4px;font-size:12px}#stage nav button{padding:7px;font-size:13px}#state{font-size:12px}nav,footer{gap:4px}}
+@media(max-height:480px){#stage nav,#stage footer{padding:3px 7px}#stage button,select{min-height:34px;padding:6px 10px}.panel{padding:6px}.panel p{margin:2px 0 5px}#stage #remote button{min-height:38px}}
 </style>
 <main id="home"><header><i>◈</i> DirectLink<select class="language"></select></header><article>
 <small data-text="lan"></small><h2 id="device"></h2>
@@ -34,14 +57,55 @@ nav span,button{white-space:nowrap}form input{flex:1 1 140px}
 <button id="join" data-text="join"></button><button id="cancel" hidden data-text="cancel"></button>
 </article><p data-text="hint"></p></main>
 <section id="stage" hidden>
-<nav><select class="language"></select><span id="state"></span><b id="ms"></b><select id="width" data-label="quality"><option value="854" data-text="low"></option><option selected value="1280" data-text="medium"></option><option value="1920" data-text="high"></option></select><button id="full" data-text="full"></button><button id="end" data-text="end"></button></nav>
-<div id="screen"><video muted playsinline autoplay></video></div>
-<footer><button id="zoom"></button><button id="drag" data-text="drag"></button><button id="right" data-text="right"></button><button id="up" data-text="up"></button><button id="down" data-text="down"></button><button id="type" data-text="type"></button></footer>
-<form hidden><input id="txt" data-placeholder="text" maxlength="100" autocomplete="off"><button data-text="send"></button><button type="button" data-key="enter" data-text="enter"></button><button type="button" data-key="backspace" data-text="backspace"></button><button type="button" data-key="esc">Esc</button></form>
+<nav>
+<span id="state" role="status"></span>
+<div id="ping"><span data-text="rtt"></span><b id="ms">—</b></div>
+<button id="more" data-text="more" aria-controls="settings"></button>
+<button id="end" data-text="end"></button>
+</nav>
+<div class="panel" id="settings" hidden>
+<div class="line">
+<select class="language"></select>
+<select id="width" data-label="quality">
+<option value="auto" data-text="auto"></option><option value="854" data-text="low"></option>
+<option selected value="1280" data-text="medium"></option><option value="1920" data-text="high"></option>
+</select><button id="full" data-text="full"></button>
+</div><p data-text="autoHint" id="autoHint" hidden></p>
+</div>
+<div id="screen" tabindex="0" data-label="screen">
+<video muted playsinline autoplay></video><span id="cursor" hidden></span>
+<div id="waiting"><span id="hint" data-text="waiting"></span><button id="retryVideo" data-text="play" hidden></button></div>
+</div>
+<div class="panel" id="tools" hidden>
+<p id="gestureHint"></p>
+<div class="line"><button id="drag" data-text="drag"></button><button id="right" data-text="right"></button><button id="up" data-text="up"></button><button id="down" data-text="down"></button></div>
+</div>
+<div class="panel" id="remote" hidden><p data-text="mediaHelp"></p>
+<div class="line">
+<button id="playpause" data-media="play_pause" data-text="pause"></button>
+<button data-media="volume_mute" data-text="mute"></button>
+<button data-media="volume_down" data-text="quieter"></button>
+<button data-media="volume_up" data-text="louder"></button>
+<button id="hideRemote" data-text="close"></button>
+<button data-key="page_up" data-text="prev"></button><button data-key="page_down" data-text="next"></button>
+</div></div>
+<form class="panel" hidden id="keyboard">
+<div class="line"><input id="txt" data-placeholder="text" autocomplete="off" aria-describedby="count">
+<button id="send" data-text="send"></button></div>
+<output id="count" for="txt"></output>
+<div class="keys"><button type="button" data-key="enter" data-text="enter"></button><button type="button" data-key="backspace" data-text="backspace"></button><button type="button" data-key="tab" data-text="tab"></button><button type="button" data-key="esc">Esc</button></div>
+</form>
+<footer>
+<button id="zoom"></button>
+<button id="pad" data-text="pad"></button>
+<button id="mouse" data-text="tools" aria-controls="tools"></button>
+<button id="type" data-text="type" aria-controls="keyboard"></button>
+<button id="media" data-text="remote" aria-controls="remote"></button>
+</footer>
 </section>
 <script>
 const $=id=>document.getElementById(id),v=document.querySelector('video'),form=document.querySelector('form')
-let token='',until=0,retry,pulse=0,pc,ch,timer,watch,control=false,mode='',pos,held=false
+let token='',until=0,retry,pulse=0,pc,ch,timer,watch,control=false,mode='',held=false
 const {names,messages}=/*LANGUAGE_DATA*/
 const selectors=document.querySelectorAll('.language')
 function detect(tag){
@@ -59,10 +123,360 @@ function message(key){
  statusKey=key
  $('msg').textContent=t(key)
 }
+const surface=$('screen')
+const pointers=new Map()
+const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n))
+const controlKeys=new Set(['move','click','right','down','up','key','text','wheel','media','release'])
+let ready=false, pad=false, cursor={x:.5,y:.5}, zoom=1, shiftX=0, shiftY=0
+let vw=0,vh=0,start=null,pair=null,suppress=false,pendingMove,moveFrame
+let firstFrameTimer,frameRequest,qualityTimer,qualityStart=0,currentWidth=1280,videoGeneration=0
+
 function renderState(){
  message(statusKey)
- $('zoom').textContent=t($('screen').classList.contains('zoom')?'reset':'zoom')
- $('state').textContent=t(control?'active':'readonly')
+ $('zoom').textContent=t(zoom>1?'reset':'zoom')
+ $('state').textContent=t(!ready?'waiting':control?'active':'readonly')
+ $('gestureHint').textContent=t(pad?'padHelp':'help')
+ $('pad').title=t(pad?'direct':'padHelp')
+ $('pad').setAttribute('aria-pressed',String(pad))
+ $('zoom').disabled=!ready
+ for(const id of ['pad','mouse','type','media'])$(id).hidden=!control||!ready
+ $('cursor').hidden=!control||!ready||!pad
+ textCount()
+}
+function panel(id){
+ cancelGesture()
+ for(const button of document.querySelectorAll('[aria-controls]')){
+  const target=$(button.getAttribute('aria-controls'))
+  target.hidden=target.id!==id||!target.hidden
+  button.setAttribute('aria-expanded',String(!target.hidden))
+  button.classList.toggle('active',!target.hidden)
+ }
+ if(!form.hidden)$('txt').focus()
+}
+for(const button of document.querySelectorAll('[aria-controls]')){
+ button.onclick=()=>panel(button.getAttribute('aria-controls'))
+}
+$('hideRemote').onclick=()=>panel()
+function stopVideo(){
+ cancelGesture()
+ videoGeneration++
+ clearTimeout(firstFrameTimer)
+ clearTimeout(qualityTimer)
+ clearInterval(timer)
+ qualityStart=0
+ if(frameRequest!=null)v.cancelVideoFrameCallback?.(frameRequest)
+ frameRequest=null
+ v.onloadeddata=v.onplaying=null
+ ready=control=pad=false
+ $('txt').value=''
+ $('ms').textContent='—'
+ $('waiting').hidden=false
+ $('retryVideo').hidden=true
+ $('hint').dataset.text='waiting'
+ $('hint').textContent=t('waiting')
+ panel()
+ zoom=1
+ shiftX=shiftY=0
+ cursor={x:.5,y:.5}
+ v.srcObject=null
+ renderState()
+}
+function playVideo(){
+ const generation=videoGeneration
+ function retryVideo(){
+  if(generation!==videoGeneration||ready)return
+  $('hint').dataset.text='slow'
+  $('hint').textContent=t('slow')
+  $('retryVideo').hidden=false
+ }
+ clearTimeout(firstFrameTimer)
+ firstFrameTimer=setTimeout(retryVideo,6500)
+ v.play().catch(retryVideo)
+}
+$('retryVideo').onclick=playVideo
+function enterSession(d){
+ const ongoing=!$('stage').hidden
+ token=d.token||''
+ until=0
+ pulse=Date.now()
+ clearTimeout(watch)
+ control=d.mode==='control'
+ $('home').hidden=true
+ $('stage').hidden=false
+ if(!control){
+  cancelGesture()
+  pad=false
+  $('txt').value=''
+  panel()
+ }
+ renderState()
+ if(ongoing)return
+ const generation=++videoGeneration
+ function display(){
+  if(generation!==videoGeneration||!v.videoWidth||ready)return
+  ready=true
+  clearTimeout(firstFrameTimer)
+  $('waiting').hidden=true
+  layout()
+  renderState()
+ }
+ if(v.requestVideoFrameCallback)frameRequest=v.requestVideoFrameCallback(display)
+ else{
+  v.onloadeddata=v.onplaying=display
+  if(v.readyState>=2)display()
+ }
+ $('width').onchange()
+ playVideo()
+ clearInterval(timer)
+ timer=setInterval(()=>Date.now()-pulse>12000?lost():send('ping',{t:Date.now()}),2000)
+}
+function quality(value){
+ if(send('width',{v:value}))currentWidth=value
+}
+$('width').onchange=()=>{
+ clearTimeout(qualityTimer)
+ qualityStart=0
+ const auto=$('width').value==='auto'
+ $('autoHint').hidden=!auto
+ quality(auto?1280:+$('width').value)
+}
+// Only continuous input in Auto lowers the stream width.
+function activity(){
+ if($('width').value!=='auto')return
+ const now=performance.now()
+ if(!qualityStart)qualityStart=now
+ if(now-qualityStart>350&&currentWidth!==854)quality(854)
+ clearTimeout(qualityTimer)
+ qualityTimer=setTimeout(()=>{
+  qualityStart=0
+  if(currentWidth===854&&$('width').value==='auto')quality(1280)
+ },1800)
+}
+$('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else if($('stage').requestFullscreen)await $('stage').requestFullscreen()
+  else throw Error()
+  panel()
+ }catch{ $('full').textContent=t('unavailable') }
+}
+// Fit the video content, then zoom and clamp within the visible surface.
+function layout(){
+ if(!v.videoWidth||!surface.clientHeight||!surface.clientWidth)return
+ const w=surface.clientWidth,h=surface.clientHeight
+ const scale=Math.min(w/v.videoWidth,h/v.videoHeight)*zoom
+ vw=v.videoWidth*scale
+ vh=v.videoHeight*scale
+ const mx=Math.max(0,(vw-w)/2),my=Math.max(0,(vh-h)/2)
+ shiftX=clamp(shiftX,-mx,mx)
+ shiftY=clamp(shiftY,-my,my)
+ Object.assign(v.style,{width:vw+'px',height:vh+'px',left:w/2+shiftX+'px',top:h/2+shiftY+'px'})
+ showCursor()
+}
+function showCursor(){
+ $('cursor').style.left=surface.clientWidth/2+shiftX+(cursor.x-.5)*vw+'px'
+ $('cursor').style.top=surface.clientHeight/2+shiftY+(cursor.y-.5)*vh+'px'
+}
+function point(e){
+ const r=v.getBoundingClientRect()
+ const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ return x>=0&&x<=1&&y>=0&&y<=1?{x,y}:null
+}
+$('zoom').onclick=()=>{
+ cancelGesture()
+ zoom=zoom>1?1:2
+ shiftX=shiftY=0
+ layout()
+ renderState()
+}
+$('pad').onclick=()=>{
+ cancelGesture()
+ pad=!pad
+ if(pad){
+  cursor=point({clientX:surface.getBoundingClientRect().left+surface.clientWidth/2,
+                clientY:surface.getBoundingClientRect().top+surface.clientHeight/2})||{x:.5,y:.5}
+  showCursor()
+ }
+ renderState()
+}
+function setMode(m){
+ mode=m
+ for(const id of ['drag','right'])$(id).setAttribute('aria-pressed',String(mode===id))
+}
+for(const id of ['drag','right'])$(id).onclick=()=>setMode(mode===id?'':id)
+function cancelMove(){
+ cancelAnimationFrame(moveFrame)
+ pendingMove=null
+}
+function queueMove(q){
+ if(!pendingMove)moveFrame=requestAnimationFrame(()=>{
+  if(pendingMove&&ch?.bufferedAmount<16384)send('move',pendingMove)
+  pendingMove=null
+ })
+ pendingMove=q
+ activity()
+}
+function releaseDrag(){
+ cancelMove()
+ if(held)send('release')
+ held=false
+}
+function cancelGesture(){
+ releaseDrag()
+ pointers.clear()
+ cancelAnimationFrame(pairFrame)
+ pairFrame=null
+ start=pair=null
+ suppress=false
+ setMode('')
+}
+function pairInfo(){
+ const [a,b]=[...pointers.values()]
+ const r=surface.getBoundingClientRect()
+ return {x:(a.x+b.x)/2-r.left-r.width/2,y:(a.y+b.y)/2-r.top-r.height/2,
+         dist:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+let pairFrame
+// Read both contacts together, once per display frame.
+function twoFingers(){
+ cancelAnimationFrame(pairFrame)
+ pairFrame=null
+ if(!pair||pointers.size!==2)return
+ const q=pairInfo()
+ if(!pair.action){
+  if(Math.abs(q.dist-pair.dist)>Math.max(8,Math.hypot(q.x-pair.x,q.y-pair.y)))pair.action='pinch'
+  else if(Math.hypot(q.x-pair.x,q.y-pair.y)>10)pair.action=pad?'scroll':'pan'
+  else return
+ }
+ if(pair.action==='scroll'){
+  const steps=Math.trunc((q.y-pair.lastY)/32)
+  if(steps){send('wheel',{v:clamp(steps,-4,4)});pair.lastY=q.y;activity()}
+  return
+ }
+ zoom=pair.action==='pan'?pair.zoom:clamp(pair.zoom*q.dist/pair.dist,1,4)
+ const ratio=zoom/pair.zoom
+ shiftX=q.x-(pair.x-pair.sx)*ratio
+ shiftY=q.y-(pair.y-pair.sy)*ratio
+ layout()
+ $('zoom').textContent=t(zoom>1?'reset':'zoom')
+}
+surface.oncontextmenu=e=>e.preventDefault()
+surface.onpointerdown=e=>{
+ if(!ready||(e.button!==0&&e.button!==2))return
+ surface.focus({preventScroll:true})
+ surface.setPointerCapture(e.pointerId)
+ const x=e.clientX,y=e.clientY
+ cancelMove()
+ pointers.set(e.pointerId,{x,y})
+ if(pointers.size>1){
+  releaseDrag()
+  suppress=true
+  start=null
+  setMode('')
+  const q=pairInfo()
+  pair=pointers.size===2?{...q,zoom,sx:shiftX,sy:shiftY,lastY:q.y}:null
+  return
+ }
+ if(suppress)return
+ const q=pad?cursor:point(e)
+ start={x,y,sx:shiftX,sy:shiftY,q,moved:false}
+ if(control&&q&&mode==='drag')held=send('down',q)
+}
+surface.onpointermove=e=>{
+ if(!ready)return
+ if(!pointers.has(e.pointerId)){
+  if(control&&!pad&&e.pointerType==='mouse'&&!pointers.size&&!e.buttons){
+   const q=point(e)
+   if(q)queueMove(q)
+  }
+  return
+ }
+ const old=pointers.get(e.pointerId)
+ const x=e.clientX,y=e.clientY
+ pointers.set(e.pointerId,{x,y})
+ if(suppress){
+  if(pair&&pointers.size===2&&!pairFrame)pairFrame=requestAnimationFrame(twoFingers)
+  return
+ }
+ if(!start)return
+ const dx=x-start.x,dy=y-start.y
+ if(Math.hypot(dx,dy)>(e.pointerType==='mouse'?4:9))start.moved=true
+ if(!start.moved&&!held)return
+ if(pad&&control){
+  const scale=Math.max(220,Math.min(surface.clientWidth,surface.clientHeight))
+  cursor={x:clamp(cursor.x+(x-old.x)/scale),y:clamp(cursor.y+(y-old.y)/scale)}
+  const px=(cursor.x-.5)*vw,py=(cursor.y-.5)*vh
+  const mx=surface.clientWidth/2-12,my=surface.clientHeight/2-12
+  shiftX=clamp(shiftX,-mx-px,mx-px)
+  shiftY=clamp(shiftY,-my-py,my-py)
+  layout()
+  queueMove(cursor)
+ }else if(held&&control){
+  const q=point(e)
+  if(q)queueMove(q)
+ }else if(zoom>1){
+  shiftX=start.sx+dx
+  shiftY=start.sy+dy
+  layout()
+ }
+}
+surface.onpointerup=e=>{
+ if(pairFrame&&pointers.size===2)twoFingers()
+ if(!pointers.delete(e.pointerId))return
+ if(suppress){
+  pair=null
+  if(!pointers.size)cancelGesture()
+  return
+ }
+ cancelMove()
+ const q=pad?cursor:point(e)
+ if(held){
+  if(q)send('up',q)
+  else send('release')
+  held=false
+ }else if(control&&q&&start?.q&&!start.moved&&
+     Math.hypot(e.clientX-start.x,e.clientY-start.y)<=(e.pointerType==='mouse'?4:9)){
+  send(mode==='right'||e.button===2?'right':'click',q)
+ }else if(start?.moved&&pad&&control)send('move',cursor)
+ cancelGesture()
+}
+surface.onlostpointercapture=e=>{if(pointers.has(e.pointerId))cancelGesture()}
+surface.onpointercancel=cancelGesture
+window.addEventListener('blur',cancelGesture)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture()})
+window.addEventListener('resize',()=>{cancelGesture();layout()})
+new ResizeObserver(layout).observe(surface)
+v.onresize=layout
+function wheel(value){if(send('wheel',{v:value}))activity()}
+surface.onwheel=e=>{if(control&&ready&&!e.ctrlKey){e.preventDefault();wheel(-Math.sign(e.deltaY))}}
+$('up').onclick=()=>wheel(3)
+$('down').onclick=()=>wheel(-3)
+function textCount(){
+ const len=Array.from($('txt').value).length
+ $('count').textContent=len>100?t('long')+' · '+len:len+' / 100'
+ $('count').classList.toggle('error',len>100)
+ $('send').disabled=!len||len>100
+}
+$('txt').oninput=textCount
+form.onsubmit=e=>{
+ e.preventDefault()
+ const value=$('txt').value
+ if(!value||Array.from(value).length>100)return
+ if(send('text',{v:value})){
+  $('txt').value=''
+  textCount()
+ }
+}
+for(const button of document.querySelectorAll('[data-key]'))button.onclick=()=>send('key',{v:button.dataset.key})
+for(const button of document.querySelectorAll('[data-media]'))button.onclick=()=>send('media',{v:button.dataset.media})
+surface.onkeydown=e=>{
+ if(!control||!ready||e.target!==surface||e.altKey||e.isComposing||e.keyCode===229||e.key==='Tab')return
+ const k=e.key.toLowerCase().replace('arrow','').replace('escape','esc')
+ if(e.ctrlKey||e.metaKey){if(!['a','c','v','z','s','x'].includes(k))return;send('key',{v:k})}
+ else if(e.key.length===1)send('text',{v:e.key})
+ else if(['enter','backspace','esc','up','down','left','right','delete'].includes(k))send('key',{v:k})
+ else return
+ e.preventDefault()
 }
 function translate(){
  document.documentElement.lang=lang
@@ -90,12 +504,17 @@ translate()
 $('device').textContent=location.hostname
 $('pin').value=location.hash.slice(1)
 history.replaceState(null,'','/')
-function send(k,d={}){if(ch?.readyState==='open')ch.send(JSON.stringify({k,...d}))}
+function send(k,d={}){
+ if(ch?.readyState!=='open'||(controlKeys.has(k)&&(!ready||!control)))return false
+ ch.send(JSON.stringify({k,...d}))
+ return true
+}
+$('pin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)join()}
 function lost(){
  if(!token||Date.now()>until&&until)return end('ended')
  if(!until)until=Date.now()+60000
  const old=pc;pc=ch=null;old?.close();clearInterval(timer);clearTimeout(watch);clearTimeout(retry)
- v.srcObject=null;control=held=false
+ stopVideo()
  $('stage').hidden=true;$('home').hidden=false;$('code').textContent=''
  message('recovering');$('cancel').hidden=false
  retry=setTimeout(join,2000)
@@ -103,11 +522,11 @@ function lost(){
 function end(reason){
  token='';until=0;clearTimeout(retry)
  send('bye');clearInterval(timer);clearTimeout(watch)
- const old=pc;pc=ch=null;old?.close();v.srcObject=null;control=held=false
+ const old=pc;pc=ch=null;old?.close();stopVideo()
  $('stage').hidden=$('cancel').hidden=form.hidden=true
  $('home').hidden=$('join').hidden=$('pin').hidden=false
  $('pin').value=$('code').textContent=$('txt').value=''
- message(reason);$('screen').className='';renderState()
+ message(reason);renderState()
  if(document.fullscreenElement)document.exitFullscreen()
 }
 $('end').onclick=$('cancel').onclick=()=>end('disconnected')
@@ -125,7 +544,13 @@ async function join(){
  p.addTransceiver('video',{direction:'recvonly'})
  const c=ch=p.createDataChannel('control')
  watch=setTimeout(()=>token?lost():end('network'),token?9000:25000)
- p.ontrack=e=>{if(pc===p)v.srcObject=new MediaStream([e.track])}
+ p.ontrack=e=>{
+  if(pc!==p)return
+  v.srcObject=new MediaStream([e.track])
+  if('jitterBufferTarget' in e.receiver){
+   try{e.receiver.jitterBufferTarget=30}catch{}
+  }
+ }
  c.onclose=()=>{if(pc===p)lost()}
  p.onconnectionstatechange=()=>{if(pc===p&&p.connectionState==='failed')lost()}
  c.onmessage=e=>{
@@ -136,11 +561,7 @@ async function join(){
  clearTimeout(watch);watch=setTimeout(()=>end('confirm_timeout'),62000)
  $('code').textContent=d.code;message('confirm')
  }else if(d.mode){
- token=d.token;until=0;pulse=Date.now();clearTimeout(watch);$('home').hidden=true;$('stage').hidden=false
- control=d.mode==='control';renderState()
- for(const id of ['drag','right','up','down','type'])$(id).hidden=!control
- setMode('');$('width').onchange();v.play().catch(()=>{})
- timer=setInterval(()=>Date.now()-pulse>12000?lost():send('ping',{t:Date.now()}),2000)
+ enterSession(d)
  }else if(d.k==='ping'&&(pulse=Date.now()))$('ms').textContent=Date.now()-d.t+' ms'
  }
  await p.setLocalDescription(await p.createOffer())
@@ -157,48 +578,4 @@ async function join(){
 $('join').onclick=join
 window.onhashchange=()=>{if(!pc&&location.hash)location.reload()}
 if(/^\d{8}$/.test($('pin').value))join()
-$('width').onchange=()=>send('width',{v:+$('width').value})
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.()||v.webkitEnterFullscreen?.()
-$('zoom').onclick=()=>{$('screen').classList.toggle('zoom');renderState()}
-function setMode(m){mode=m;for(const id of ['drag','right'])$(id).classList.toggle('active',m===id)}
-for(const id of ['drag','right'])$(id).onclick=()=>setMode(mode===id?'':id)
-function point(e){
- const r=v.getBoundingClientRect(),scale=Math.min(r.width/v.videoWidth,r.height/v.videoHeight)
- const x=(e.clientX-r.left-r.width/2)/(scale*v.videoWidth)+.5,y=(e.clientY-r.top-r.height/2)/(scale*v.videoHeight)+.5
- return x>=0&&x<=1&&y>=0&&y<=1?{x,y}:null
-}
-v.oncontextmenu=e=>e.preventDefault()
-v.onpointerdown=e=>{
- if(!control||!e.isPrimary||!(pos=point(e)))return
- v.setPointerCapture(e.pointerId);held=true
- if(mode==='drag')send('down',pos)
-}
-v.onpointermove=e=>{
- if(!control||!e.isPrimary)return
- const q=point(e)
- if(q&&(mode==='drag'||e.pointerType==='mouse')){pos=q;send('move',q)}
-}
-v.onpointerup=e=>{
- if(!held||!e.isPrimary)return
- held=false
- const q=point(e)
- if(mode==='drag')send('up',q||pos)
- else if(q)send(mode==='right'||e.button===2?'right':'click',q)
- setMode('')
-}
-v.onpointercancel=()=>{if(held&&mode==='drag')send('up',pos);held=false}
-v.onwheel=e=>{if(control)send('wheel',{v:-Math.sign(e.deltaY)})}
-$('up').onclick=()=>send('wheel',{v:3});$('down').onclick=()=>send('wheel',{v:-3})
-$('type').onclick=()=>{form.hidden=!form.hidden;if(!form.hidden)$('txt').focus()}
-form.onsubmit=e=>{e.preventDefault();send('text',{v:$('txt').value});$('txt').value=''}
-document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>send('key',{v:b.dataset.key}))
-window.onkeydown=e=>{
- if(!control||e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.altKey)return
- const k=e.key.toLowerCase().replace('arrow','').replace('escape','esc')
- if(e.ctrlKey||e.metaKey){if(!['a','c','v','z','s','x'].includes(k))return;send('key',{v:k})}
- else if(e.key.length===1)send('text',{v:e.key})
- else if(['enter','backspace','tab','esc','up','down','left','right','delete'].includes(k))send('key',{v:k})
- else return
- e.preventDefault()
-}
 </script></html>

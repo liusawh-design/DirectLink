@@ -1,10 +1,17 @@
-# DirectLink · v0.2.0
+# DirectLink · v0.3.0
 
 [公式サイト](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 信頼できる同一 LAN 内で、スマホや別のパソコンのブラウザーから Windows の画面を表示、操作できます。ホストがペアリングページを提供し、画面と入力は WebRTC で直接送信します。アカウントやクラウド中継は不要です。
 
-[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.2.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.2.0)
+[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+
+## スマホ操作と権限
+
+- 直接操作ではスワイプの終了時にクリックしません。ピンチで拡大し、指で表示位置を移動できます。「パッド」でカーソル移動、タップでクリック、2 本指でスクロールできます。
+- 「マウス」で右クリック、ドラッグ、スクロールを選択します。「リモコン」は再生、一時停止、音量、ページ送りに対応します。動作はプレーヤーとアクティブな画面に依存します。100 文字を超える入力は送信せず保持します。
+- 「その他」の自動画質では連続したカーソル移動やスクロール時に最大幅が 854 になり、停止後 1280 に戻ります。往復時間は制御チャネルの応答時間です。
+- PC で操作権限を取り消しても閲覧は継続します。復元後も閲覧のみです。再度操作するには新しい接続の許可が必要です。ネットワーク名、更新、接続のヒントを追加しました。
 
 ## 表示言語
 

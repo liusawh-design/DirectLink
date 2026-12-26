@@ -1,10 +1,17 @@
-# DirectLink · v0.2.0
+# DirectLink · v0.3.0
 
 [Website](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 View or control a Windows PC from a phone or another computer on the same trusted LAN. The PC serves the pairing page. WebRTC carries the screen and input directly between devices. No account or cloud relay is required.
 
-[Download for Windows x64 (unsigned beta)](https://github.com/liusawh-design/DirectLink/releases/download/v0.2.0/DirectLink.exe) · [Release notes](https://github.com/liusawh-design/DirectLink/releases/tag/v0.2.0)
+[Download for Windows x64 (unsigned beta)](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [Release notes](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+
+## Phone controls and permissions
+
+- In direct mode, swipes no longer click on release. Pinch to zoom and pan with one finger. Toggle Trackpad to slide the pointer, tap to click and scroll with two fingers.
+- Open Mouse for right-click, drag and scroll. Remote sends media, volume and page keys to the PC. Playback depends on the player, and page keys go to the active window. Text longer than 100 characters stays in the editor for splitting.
+- More contains language, full screen and quality. Optional Auto lowers the width cap to 854 during sustained pointer movement or scrolling, then restores 1280. Network RTT measures only the control heartbeat.
+- The PC can revoke control without ending screen sharing. Recovery stays view-only until a new session is explicitly approved. The host lists adapter names and offers refresh and connection help.
 
 ## Language
 

@@ -4,13 +4,24 @@
 
 在同一可信局域网里，用手机或电脑浏览器查看、操作 Windows 电脑。无需注册账号，电脑自己提供配对页面，画面和输入通过 WebRTC 直接传输。
 
-**v0.2.0 测试版** · 只支持局域网 IPv4，单主屏、单会话。手机作为控制端。暂不提供公网穿透、手机被控、文件传输、声音或无人值守。
+**v0.3.0 测试版** · 只支持局域网 IPv4，单主屏、单会话。手机作为控制端。暂不提供公网穿透、手机被控、文件传输、声音或无人值守。
 
-[下载 Windows x64 测试版（未签名）](https://github.com/liusawh-design/DirectLink/releases/download/v0.2.0/DirectLink.exe) · [五语发布说明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.2.0)
+[下载 Windows x64 测试版（未签名）](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [五语发布说明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+
+## 手机操作与授权
+
+- 直接点按时，滑动不会在松手处补一次点击。双指缩放，放大后单指平移。开启「触控板」可在屏幕任意位置滑动移指针、轻触点击、双指滚动。再次点「触控板」返回直接点按。
+- 「鼠标工具」提供右键、拖动和滚动。「遥控器」控制电脑播放、暂停、音量和翻页，具体响应取决于播放器和当前活动窗口。键盘输入超过 100 个字符会保留原文并提示分段。
+- 「更多」中可选自动画质。连续移动指针或滚动时宽度上限降至 854，停下后恢复到 1280。默认仍为均衡档。网络往返仅指控制通道心跳耗时。
+- 电脑可随时「收回控制」并保持仅观看。此后掉线只能恢复为仅观看，再次控制须断开并重新获准。电脑端有网卡名称、刷新和「手机连不上？」排查提示。
+
+<img src="screenshots/zoom-v03.jpg" width="240" alt="居中放大测试画面"> <img src="screenshots/remote-v03.jpg" width="240" alt="遥控器测试画面">
+
+*浏览器界面实测，使用合成测试网格。*
 
 ## 界面语言
 
-电脑默认跟随 Windows 显示语言，手机或另一台电脑默认跟随浏览器语言。可在电脑左下角、浏览器连接页右上角或会话顶部独立切换。设备会在本地存储可用时记住选择。未支持的语言默认使用英语。
+电脑默认跟随 Windows 显示语言，手机或另一台电脑默认跟随浏览器语言。可在电脑左下角、浏览器连接页右上角或会话顶部的「更多」中独立切换。设备会在本地存储可用时记住选择。未支持的语言默认使用英语。
 
 两端可以使用不同语言，核对同一组 6 位确认码。切换语言不会改变邀请码或已授予的权限。
 
@@ -65,6 +76,8 @@ python -m venv .venv
 界面翻译位于 locales/*.json，语言匹配和浏览器页面加载逻辑位于 i18n.py。测试模拟输入和会话状态，不操作真实桌面。桌面窗口位于 main.py，WebRTC、授权和采集逻辑位于 core.py，浏览器控制页面位于 client.html。
 
 [详细使用说明与 Windows 打包方法](使用说明.md)
+
+可选交互测试需要本机 Edge 和 Playwright。使用独立测试环境执行 `python -m pip install playwright`，再运行 `python check_browser.py`。测试在 127.0.0.1:48735 建立真实 WebRTC 会话，使用模拟画面和键鼠。
 
 ## 许可证
 

@@ -10,9 +10,24 @@ def local(ip):
     return any(ipaddress.ip_address(ip) in ipaddress.ip_network(n) for n in
                ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16','127.0.0.0/8'))
 
+def adapters():
+    """Prefer physical LAN adapters, retaining manual choice for VPN/tunnel users."""
+    ranked=[]
+    for a in ifaddr.get_adapters():
+        name=a.nice_name or a.name
+        virtual=any(word in name.casefold() for word in (
+            'virtual','vmware','wsl','hyper-v','vpn','tunnel','wireguard','tailscale','bluetooth','tap-','tun-'))
+        for entry in a.ips:
+            if entry.is_IPv4 and local(entry.ip) and not entry.ip.startswith('127.'):
+                ranked.append((virtual,entry.ip,name))
+    entries={}
+    for _,ip,name in sorted(ranked,key=lambda item:item[0]):
+        entries.setdefault(ip,name)
+    entries['127.0.0.1']=''
+    return entries
+
 def addresses():
-    return list(dict.fromkeys([i.ip for a in ifaddr.get_adapters() for i in a.ips
-                              if i.is_IPv4 and local(i.ip) and not i.ip.startswith('127.')]+['127.0.0.1']))
+    return list(adapters())
 
 class Desktop(VideoStreamTrack):
     def __init__(self, session):
@@ -20,11 +35,15 @@ class Desktop(VideoStreamTrack):
         self.s = session
         self.last = 0
     def grab(self):
-        image = ImageGrab.grab().convert('RGB')
+        image = ImageGrab.grab()
+        if image.mode != 'RGB':
+            image = image.convert('RGB')
         self.s.size = image.size
         image.thumbnail((self.s.width, self.s.width), Image.Resampling.BILINEAR)
         w,h = image.size
-        return VideoFrame.from_image(image.crop((0,0,w-w%2,h-h%2)))
+        if w%2 or h%2:
+            image = image.crop((0,0,w-w%2,h-h%2))
+        return VideoFrame.from_image(image)
     async def recv(self):
         await self.s.ready.wait()
         await asyncio.sleep(max(0,self.last + 1/15 - time.monotonic()))
@@ -62,13 +81,21 @@ class Controls:
                 self.release()
             elif k in ('click','right','double'):
                 self.mouse.click(self.buttons.right if k=='right' else self.buttons.left,2 if k=='double' else 1)
+        elif k=='release':
+            self.release()
+        elif k=='media':
+            v=d['v']
+            if v in ('play_pause','volume_up','volume_down','volume_mute'):
+                key=getattr(self.keys,'media_'+v,None)
+                if key is not None:
+                    self.kb.tap(key)
         elif k=='wheel':
             self.mouse.scroll(0,max(-5,min(5,int(d['v']))))
         elif k=='text':
             self.kb.type(''.join(c for c in str(d['v'])[:100] if c.isprintable()))
         elif k=='key':
             v=d['v']
-            if v in ('enter','backspace','tab','esc','left','right','up','down','delete','space'):
+            if v in ('enter','backspace','tab','esc','left','right','up','down','delete','space','page_up','page_down'):
                 self.kb.tap(getattr(self.keys,v))
             elif v in ('c','v','a','z','s','x'):
                 import sys
@@ -81,6 +108,7 @@ class Session:
         self.pc = RTCPeerConnection(RTCConfiguration(iceServers=[]))
         self.ready = asyncio.Event()
         self.mode = self.channel = self.controls = self.size = None
+        self.resumed = False
         self.width = 1280
         self.token = secrets.token_urlsafe(32)
         self.code = '%06d'%secrets.randbelow(1000000)
@@ -103,16 +131,33 @@ class Session:
             def closed():
                 if host.session is self:
                     host.lost()
-    def approve(self,mode):
-        if not self.channel or self.mode or self.host.session is not self:
+    def approve(self,mode,resumed=False):
+        if mode not in ('view','control') or not self.channel or self.mode or self.host.session is not self:
             return
         if mode=='control':
             self.controls = Controls()
         self.host.saved=None
+        self.resumed=resumed
         self.mode=mode
         self.deadline=time.monotonic()+20
         self.channel.send(json.dumps(dict(mode=mode, token=self.token if self.host.auto else '')))
         self.ready.set()
+        self.host.record(self.ip,mode,resumed)
+        self.host.changed()
+    def revoke(self):
+        """Local-only downgrade. Ignore queued input before publishing the new mode."""
+        if self.host.session is not self or self.mode!='control':
+            return
+        controls,self.controls=self.controls,None
+        self.mode='view'
+        self.host.saved=None
+        self.host.record(self.ip,'revoked',False)
+        try:
+            controls.release()
+            self.channel.send(json.dumps(dict(mode='view',token=self.token if self.host.auto else '')))
+        except Exception:
+            self.host.stop()
+            return
         self.host.changed()
     def message(self,raw):
         if self.host.session is not self or not isinstance(raw,str) or len(raw)>1024:
@@ -124,7 +169,7 @@ class Session:
             elif d['k']=='resume' and not self.mode:
                 saved=self.host.saved
                 if saved and self.ip==saved[0] and time.monotonic()<saved[3] and d.get('token')==saved[1]:
-                    self.approve(saved[2])
+                    self.approve(saved[2],resumed=True)
                 else:
                     self.host.stop('expired')
             elif self.mode:
@@ -139,7 +184,9 @@ class Session:
             return
 
 class Host:
-    def __init__(self,changed):
+    def __init__(self,changed,record=None):
+        self.record=record or (lambda ip,mode,resumed:None)
+        self.page_seen=False
         self.changed=changed
         self.runner=self.session=None
         self.info=''
@@ -151,6 +198,11 @@ class Host:
         self.pin='%08d'%secrets.randbelow(100000000)
         self.saved=None
         self.expires=float("inf") if self.fixed else time.monotonic()+300
+    def cancel_restore(self):
+        if self.saved:
+            self.saved=None
+            self.info='cancelled'
+            self.changed()
     def lost(self):
         s=self.session
         if s and s.mode and self.auto and self.fixed:
@@ -202,6 +254,7 @@ class Host:
         async def page(r):
             if not local(r.remote) or r.host!=self.endpoint:
                 raise web.HTTPForbidden()
+            self.page_seen=True
             return web.Response(text=client_page(),
                 content_type='text/html',headers={'Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
         app=web.Application(client_max_size=65536)
@@ -216,6 +269,7 @@ class Host:
             raise
         self.endpoint=f'{ip}:{port}'
         self.runner=runner
+        self.page_seen=False
         self.renew()
         self.info=''
         self.changed()

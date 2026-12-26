@@ -1,10 +1,17 @@
-# DirectLink · v0.2.0
+# DirectLink · v0.3.0
 
 [官方網站](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 在同一個可信任的區域網路，用手機或另一台電腦的瀏覽器觀看、操作 Windows 電腦。電腦自行提供配對頁面，畫面與輸入透過 WebRTC 直接傳輸，不需帳號或雲端中繼。
 
-[下載 Windows x64 測試版（未簽署）](https://github.com/liusawh-design/DirectLink/releases/download/v0.2.0/DirectLink.exe) · [版本說明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.2.0)
+[下載 Windows x64 測試版（未簽署）](https://github.com/liusawh-design/DirectLink/releases/download/v0.3.0/DirectLink.exe) · [版本說明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.3.0)
+
+## 手機操作與授權
+
+- 直接點按時，滑動放開不會補送點擊。雙指縮放，放大後單指平移。開啟「觸控板」後可滑動游標、輕觸點擊及雙指捲動，再按一次即可返回。
+- 「滑鼠工具」提供右鍵、拖曳及捲動。「遙控器」可控制播放、暫停、音量與翻頁，實際效果取決於播放器及作用中視窗。文字超過 100 個字元時會保留原文並提醒分段。
+- 在「更多」選擇自動畫質後，持續移動游標或捲動時寬度上限降至 854，停止後恢復至 1280。網路往返僅指控制通道的心跳時間。
+- 電腦可收回控制並維持僅觀看。重新連線也只能觀看，如需控制請中斷後重新授權。電腦端提供網卡名稱、重新整理與連線排查。
 
 ## 介面語言
 
