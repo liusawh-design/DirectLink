@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env*
+*.pem
+*.key
+*.log
+*.spec
+build/
+dist/
+*.exe
+*.zip
+.vscode/
+.idea/
+.DS_Store
