@@ -1,6 +1,6 @@
 # DirectLink · v0.2.0
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[公式サイト](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 信頼できる同一 LAN 内で、スマホや別のパソコンのブラウザーから Windows の画面を表示、操作できます。ホストがペアリングページを提供し、画面と入力は WebRTC で直接送信します。アカウントやクラウド中継は不要です。
 

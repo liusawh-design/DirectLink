@@ -1,6 +1,6 @@
 # DirectLink · v0.2.0
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[Website](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 View or control a Windows PC from a phone or another computer on the same trusted LAN. The PC serves the pairing page. WebRTC carries the screen and input directly between devices. No account or cloud relay is required.
 

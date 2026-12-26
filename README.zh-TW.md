@@ -1,6 +1,6 @@
 # DirectLink · v0.2.0
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[官方網站](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 在同一個可信任的區域網路，用手機或另一台電腦的瀏覽器觀看、操作 Windows 電腦。電腦自行提供配對頁面，畫面與輸入透過 WebRTC 直接傳輸，不需帳號或雲端中繼。
 

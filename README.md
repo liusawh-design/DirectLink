@@ -1,6 +1,6 @@
 # DirectLink 直连
 
-[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[官方网站](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 在同一可信局域网里，用手机或电脑浏览器查看、操作 Windows 电脑。无需注册账号，电脑自己提供配对页面，画面和输入通过 WebRTC 直接传输。
 
