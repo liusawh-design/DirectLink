@@ -25,3 +25,25 @@ button.addEventListener('click', () => {
   button.title = step === 3 ? replay : titles[step]
   button.setAttribute('aria-label', button.title)
 })
+
+const copyLink = document.querySelector('.copy')
+const manual = document.querySelector('.manual')
+const urlField = manual.querySelector('input')
+const copyStatus = document.querySelector('.copy-status')
+urlField.addEventListener('focus', () => urlField.select())
+if (navigator.clipboard?.writeText) {
+  manual.hidden = true
+  copyLink.hidden = false
+  copyLink.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(urlField.value)
+      copyStatus.textContent = copyLink.dataset.copied
+      manual.hidden = true
+    } catch {
+      copyStatus.textContent = ''
+      manual.hidden = false
+      urlField.focus()
+      urlField.select()
+    }
+  })
+}
