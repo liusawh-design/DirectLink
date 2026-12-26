@@ -1,5 +1,5 @@
 import asyncio, secrets, json, time, socket, ipaddress
-from pathlib import Path
+from i18n import client_page
 import ifaddr
 from aiohttp import web
 from aiortc import RTCPeerConnection, RTCConfiguration, RTCSessionDescription, VideoStreamTrack
@@ -34,7 +34,7 @@ class Desktop(VideoStreamTrack):
         try:
             frame = await asyncio.to_thread(self.grab)
         except Exception:
-            self.s.host.stop('屏幕采集失败，请检查录屏权限')
+            self.s.host.stop('capture_error')
             raise
         frame.pts = int(self.last * 90000)
         from fractions import Fraction
@@ -126,7 +126,7 @@ class Session:
                 if saved and self.ip==saved[0] and time.monotonic()<saved[3] and d.get('token')==saved[1]:
                     self.approve(saved[2])
                 else:
-                    self.host.stop('恢复已过期，请重新连接')
+                    self.host.stop('expired')
             elif self.mode:
                 if d['k']=='ping':
                     self.deadline=time.monotonic()+20
@@ -155,7 +155,7 @@ class Host:
         s=self.session
         if s and s.mode and self.auto and self.fixed:
             self.saved=(s.ip,s.token,s.mode,time.monotonic()+60)
-            self.stop('短暂掉线，60 秒内可自动恢复。换码可立即取消。',True)
+            self.stop('lost',True)
         else:
             self.stop()
     def stop(self,info=None,keep=False):
@@ -170,7 +170,7 @@ class Host:
             self.saved=None
         if not self.fixed:
             self.renew()
-        self.info=info if info is not None else ('已断开，固定邀请码不变' if self.fixed else '已断开，邀请码已更新')
+        self.info=info if info is not None else ('kept' if self.fixed else 'rotated')
         self.changed()
     async def offer(self,r):
         if not local(r.remote) or r.host!=self.endpoint or r.headers.get('Origin')!='http://'+self.endpoint or r.content_type!='application/json':
@@ -196,13 +196,13 @@ class Host:
             return web.json_response(dict(sdp=s.pc.localDescription.sdp,type='answer'))
         except Exception:
             if self.session is s:
-                self.stop('连接失败，请重新扫码')
+                self.stop('failed')
             raise web.HTTPBadRequest()
     async def start(self,ip,port=48620):
         async def page(r):
             if not local(r.remote) or r.host!=self.endpoint:
                 raise web.HTTPForbidden()
-            return web.Response(text=Path(__file__).with_name('client.html').read_text(encoding='utf8'),
+            return web.Response(text=client_page(),
                 content_type='text/html',headers={'Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
         app=web.Application(client_max_size=65536)
         app.router.add_get('/',page)
@@ -228,7 +228,7 @@ class Host:
         now=time.monotonic()
         if self.saved and now>=self.saved[3]:
             self.saved=None
-            self.info='自动恢复已过期'
+            self.info='timeout'
             self.changed()
         if self.session and now>self.session.deadline:
             self.lost()

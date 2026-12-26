@@ -2,6 +2,7 @@ import sys, asyncio, socket, webbrowser, ipaddress, time, tkinter as tk
 from tkinter import ttk,messagebox
 from PIL import ImageTk
 import qrcode
+from i18n import CATALOGS, LANGUAGES, load_language, save_language
 from core import Host,addresses,local,Controls
 if sys.platform=='win32':
     import ctypes
@@ -17,7 +18,7 @@ font='Microsoft YaHei UI' if sys.platform=='win32' else 'sans-serif'
 def box(p,c=white,**kw):
     return tk.Frame(p,bg=c,**kw)
 def label(p,t,n=10,c=ink,b=False,**kw):
-    w=tk.Label(p,text=t,font=(font,n,'bold' if b else 'normal'),bg=p['bg'],fg=c,anchor='w',**kw)
+    w=tk.Label(p,text=t,font=(font,n,'bold' if b else 'normal'),bg=p['bg'],fg=c,anchor='w',justify='left',wraplength=560,**kw)
     w.pack(anchor='w',pady=4)
     return w
 def btn(p,t,fn,c=blue,f=white,side='left'):
@@ -33,7 +34,7 @@ def row(p,c=None):
 class App:
     def __init__(self):
         self.root=r=tk.Tk()
-        r.title('DirectLink  ·  直连')
+        self.lang=load_language()
         r.configure(bg=bg)
         r.protocol('WM_DELETE_WINDOW',self.quit)
         self.done=False
@@ -48,18 +49,34 @@ class App:
         self.bar=box(r,nav,padx=16,pady=24)
         self.bar.pack(side='left',fill='y')
         label(self.bar,' ◈  DirectLink ',15,white,True)
-        label(self.bar,'  设备管理',9,'#94a7ca').pack_configure(pady=(38,8))
+        self.heading=label(self.bar,'',9,'#94a7ca')
+        self.heading.pack_configure(pady=(38,8))
         self.menu=[]
-        for i,name in enumerate(['▣    我的设备','↗    远程协助','≡    连接记录']):
+        for i,name in enumerate(('home','assist','history')):
             w=btn(self.bar,name,lambda i=i:self.switch(i),nav,'#c2cdeb','top')
             w.pack_configure(fill='x')
             self.menu.append(w)
-        label(self.bar,'  LAN   /   v0.1',9,'#93a7cd').pack_configure(side='bottom')
+        label(self.bar,'  LAN   /   v0.2.0',9,'#93a7cd').pack_configure(side='bottom')
+        self.selector=ttk.Combobox(self.bar,values=list(LANGUAGES.values()),state='readonly',width=14,font=(font,11))
+        self.selector.set(LANGUAGES[self.lang])
+        self.selector.pack(side='bottom',fill='x',pady=8)
+        self.selector.bind('<<ComboboxSelected>>',self.select_language)
+        self.lang_label=label(self.bar,'',9,'#c2cdeb')
+        self.lang_label.pack_configure(side='bottom')
         self.main=box(r,bg,padx=30,pady=22,width=670,height=520)
         self.main.pack(side='left',fill='both',expand=True)
         self.draw()
-        r.update_idletasks()
-        r.minsize(max(840,r.winfo_reqwidth()),max(540,r.winfo_reqheight()))
+    def t(self,key):
+        return CATALOGS[self.lang]['host'][key]
+    def select_language(self,event):
+        self.lang=list(LANGUAGES)[self.selector.current()]
+        save_language(self.lang)
+        self.draw()
+    def update_status(self):
+        h=self.host
+        value=(self.t('restore' if h.auto else 'until') if h.fixed else
+               self.t('remaining').format(seconds=max(0,int(h.expires-time.monotonic()))))
+        self.status.set(value)
     def quit(self):
         self.done=True
     def switch(self,i):
@@ -70,6 +87,16 @@ class App:
         w.pack(fill='both',pady=(14,0),expand=True)
         return w
     def draw(self):
+        self.root.title(self.t('title'))
+        self.heading.configure(text='  '+self.t('devices'))
+        self.lang_label.configure(text=self.t('language'))
+        for button,icon,key in zip(self.menu,'▣↗≡',('home','assist','history')):
+            button.configure(text=icon+'   '+self.t(key))
+        self.update_status()
+        self.draw_content()
+        self.root.update_idletasks()
+        self.root.minsize(max(840,self.root.winfo_reqwidth()),max(540,self.root.winfo_reqheight()))
+    def draw_content(self):
         h=self.host
         s=h.session
         if s:
@@ -78,75 +105,77 @@ class App:
             w.configure(bg=blue if self.tab==i else nav,state='disabled' if s and i else 'normal')
         for w in self.main.winfo_children():
             w.destroy()
-        label(self.main,['我的设备','远程协助','连接记录'][self.tab],18,ink,True)
+        label(self.main,[self.t('home'),self.t('assist'),self.t('history')][self.tab],18,ink,True)
         if self.tab==1:
-            label(self.main,'控制另一台运行 DirectLink 的电脑')
+            label(self.main,self.t('other'))
             a=self.card()
-            label(a,'输入对方电脑显示的局域网 IP',13,b=True)
+            label(a,self.t('enter_ip'),13,b=True)
             tk.Entry(a,textvariable=self.addr,font=(font,15),relief='solid',bd=1).pack(fill='x',pady=16,ipady=8)
-            btn(row(a),'打开连接页  →',self.connect)
-            label(a,'手机也可以用系统相机扫描对方的二维码，在浏览器中打开。',10,dim)
+            btn(row(a),self.t('open_page'),self.connect)
+            label(a,self.t('scan_help'),10,dim)
             return
         if self.tab==2:
-            label(self.main,'仅保留本次运行最近 8 次授权记录，退出即清空。',10,dim)
+            label(self.main,self.t('recent'),10,dim)
             a=self.card()
-            for t in self.log or ['暂无连接记录']:
-                label(a,t,11)
+            if not self.log:
+                label(a,self.t('empty'),11)
+            for stamp,ip,mode in self.log:
+                label(a,f'{stamp}     {ip}     {self.t(mode)}',11)
             return
         top=row(self.main)
-        label(top,'此电脑   /   '+socket.gethostname()[:30],11,dim)
+        label(top,self.t('pc')+socket.gethostname()[:30],11,dim)
         a=self.card()
         if s:
             label(a,'●  '+s.ip,12,blue,True)
             if s.mode:
-                label(a,'正在共享主屏幕',19,b=True)
-                label(a,'对方可以操作鼠标和键盘' if s.controls else '对方只能观看',12)
-                label(a,'请勿打开敏感内容。关闭本窗口也会结束共享。',10,dim)
+                label(a,self.t('sharing'),19,b=True)
+                label(a,self.t('can_control') if s.controls else self.t('only_view'),12)
+                label(a,self.t('private'),10,dim)
             elif s.channel:
-                label(a,'请核对双方屏幕上的确认码',14,b=True)
+                label(a,self.t('compare'),14,b=True)
                 label(a,s.code[:3]+'  '+s.code[3:],26,blue,True)
-                label(a,'仅在确认对方身份且号码一致时授权。允许控制将开放鼠标和键盘。',10,dim)
+                label(a,self.t('approve_hint'),10,dim)
             else:
-                label(a,'正在建立直连…',15)
+                label(a,self.t('connecting'),15)
             w=row(a)
             if s.channel and not s.mode:
-                btn(w,'仅观看',lambda:self.allow(s,'view'))
-                btn(w,'允许控制',lambda:self.allow(s,'control'),nav)
-            btn(w,'立即断开' if s.mode else '拒绝',h.stop,'#cf354b')
+                btn(w,self.t('view'),lambda:self.allow(s,'view'))
+                btn(w,self.t('control'),lambda:self.allow(s,'control'),nav)
+            btn(w,self.t('disconnect') if s.mode else self.t('reject'),h.stop,'#cf354b')
             self.root.deiconify()
             self.root.lift()
             return
         if not h.runner:
-            label(a,'让手机或电脑连接本机',17,b=True)
-            label(a,'在同一个可信 Wi-Fi 下扫码连接，无需账号。',11,dim)
-            label(a,'选择本机的局域网地址',10,dim).pack_configure(pady=(24,4))
+            label(a,self.t('invite'),17,b=True)
+            label(a,self.t('wifi'),11,dim)
+            label(a,self.t('address'),10,dim).pack_configure(pady=(24,4))
             ttk.Combobox(a,values=addresses(),textvariable=self.ip,state='readonly',font=(font,13)).pack(anchor='w',ipady=5)
-            label(a,'127.0.0.1 仅供本机测试。多网卡时请选择与手机同网段的地址。',9,dim)
+            label(a,self.t('loopback'),9,dim)
             def checkbox(title,var):
-                tk.Checkbutton(a,text=title,variable=var,bg=white,fg=ink,font=(font,10),anchor='w').pack(anchor='w')
-            checkbox('固定邀请码 · 断开后不变，关闭邀请后失效',self.fixed)
-            checkbox('掉线自动重连 · 同一页面 60 秒内恢复原权限（同时启用固定码）',self.auto)
-            btn(row(a),'开启邀请  →',lambda:asyncio.create_task(self.start()))
-            label(a,'默认关闭共享，每次连接都需要你在此确认。',10,dim)
+                tk.Checkbutton(a,text=title,variable=var,bg=white,fg=ink,font=(font,10),anchor='w',wraplength=530,justify='left').pack(anchor='w')
+            checkbox(self.t('fixed'),self.fixed)
+            checkbox(self.t('auto'),self.auto)
+            btn(row(a),self.t('start'),lambda:asyncio.create_task(self.start()))
+            label(a,self.t('default'),10,dim)
         else:
             url='http://'+h.endpoint
             code=qrcode.QRCode(box_size=5,border=3)
             code.add_data(url+'/#'+h.pin)
             self.qr=ImageTk.PhotoImage(code.make_image(fill_color=nav,back_color=white).convert('RGB'))
             tk.Label(a,image=self.qr,bg=white).pack(side='right',padx=8)
-            label(a,'●  等待扫码连接',12,'#008567',True)
-            label(a,'手机扫码，或在浏览器输入',10,dim)
+            label(a,self.t('waiting'),12,'#008567',True)
+            label(a,self.t('scan'),10,dim)
             label(a,url,12,ink,True)
-            label(a,'固定邀请码' if h.fixed else '一次性邀请码',10,dim)
+            label(a,self.t('fixed_code') if h.fixed else self.t('single_code'),10,dim)
             label(a,h.pin[:4]+' '+h.pin[4:],21,blue,True)
             label(a,'',10,dim,textvariable=self.status)
             b=row(a)
-            btn(b,'换码',self.change_code)
-            btn(b,'关闭邀请',lambda:asyncio.create_task(h.shutdown()),nav)
-        label(self.main,h.info or '仅限可信局域网  ·  配对页面使用 HTTP，屏幕通道使用 WebRTC 加密',9,dim)
+            btn(b,self.t('renew'),self.change_code)
+            btn(b,self.t('close'),lambda:asyncio.create_task(h.shutdown()),nav)
+        label(self.main,self.t(h.info) if h.info else self.t('boundary'),9,dim)
     def change_code(self):
         self.host.renew()
-        self.host.info='邀请码已更新，原码已失效'
+        self.host.info='renewed'
         self.draw()
     def connect(self):
         try:
@@ -155,7 +184,7 @@ class App:
                 raise ValueError
             webbrowser.open('http://'+ip+':48620/')
         except ValueError:
-            messagebox.showerror('地址错误','请输入局域网 IPv4 地址，例如 192.168.1.23')
+            messagebox.showerror(self.t('bad_address'),self.t('example'))
     async def start(self):
         try:
             if self.host.runner:
@@ -164,19 +193,19 @@ class App:
             self.host.fixed=self.fixed.get() or self.host.auto
             await self.host.start(self.ip.get())
         except OSError as e:
-            messagebox.showerror('无法开启邀请','检查地址和端口 48620 是否可用。\n'+str(e))
+            messagebox.showerror(self.t('start_error'),self.t('port')+'\n'+str(e))
     def allow(self,s,m):
         try:
             s.approve(m)
-            self.log.insert(0,time.strftime('%H:%M:%S')+'     '+s.ip+'     '+('仅观看' if m=='view' else '允许控制'))
+            self.log.insert(0,(time.strftime('%H:%M:%S'),s.ip,m))
             self.log=self.log[:8]
         except Exception as e:
-            messagebox.showerror('无法授权',str(e))
+            messagebox.showerror(self.t('denied'),str(e))
             self.host.stop()
     async def run(self):
         while not self.done:
             self.host.tick()
-            self.status.set(('掉线自动恢复 · 60 秒' if self.host.auto else '关闭邀请或换码后失效') if self.host.fixed else '邀请码剩余 %d 秒'%max(0,self.host.expires-time.monotonic()))
+            self.update_status()
             self.root.update()
             await asyncio.sleep(.018)
         await self.host.shutdown()
@@ -187,6 +216,13 @@ if __name__=='__main__':
         app=App()
         if '--check' in sys.argv:
             app.root.withdraw()
+            from i18n import client_page
+            page = client_page()
+            for code, name in LANGUAGES.items():
+                if name not in page:
+                    raise RuntimeError(code)
+                app.lang = code
+                app.draw()
             await app.host.start('127.0.0.1')
             Controls()
             app.root.update_idletasks()
