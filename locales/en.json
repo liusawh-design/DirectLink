@@ -90,7 +90,25 @@
     "start_label": "Start invitation",
     "open_label": "Open connection page",
     "standby": "Waiting for a scan",
-    "help_close": "Hide help"
+    "help_close": "Hide help",
+    "wan": "Internet",
+    "wan_title": "Connect with a one-time link",
+    "wan_intro": "For devices on different networks, including cellular.",
+    "wan_share": "Share privately with someone you trust. Open the link or QR in the system browser.",
+    "wan_approve": "Verify identity and the six digits. Approve each session here.",
+    "wan_limits": "Valid for 5 minutes. No automatic reconnect. Restricted networks may require your own TURN relay.",
+    "wan_privacy": "Encrypted signaling via ppng.io and network discovery via Cloudflare STUN. Providers and peer can see IP addresses.",
+    "wan_start": "Create invitation",
+    "wan_ready": "Waiting for the other device",
+    "wan_time": "Link expires in {seconds} s",
+    "wan_copy": "Copy invite link",
+    "wan_copied": "Copied. Keep this link private.",
+    "wan_clip": "Copy failed. Retry or scan the QR code.",
+    "wan_config": "Close any active invitation and check TURN settings.",
+    "wan_failed": "Connection failed. Check internet and ppng.io access, configure TURN if needed, then create a new link.",
+    "wan_expired": "Invitation expired. Create a new link.",
+    "wan_ended": "Closed. This link is no longer valid.",
+    "wan_linking": "Connecting over the internet…"
   },
   "web": {
     "web_title": "DirectLink · Remote help",
@@ -162,6 +180,13 @@
     "screen": "Remote screen",
     "tools": "Mouse",
     "close": "Close",
-    "tab": "Tab"
+    "tab": "Tab",
+    "wan": "Remote help / Internet",
+    "wan_title": "One-time invitation",
+    "wan_prompt": "Only proceed if you trust the sender. Compare the six digits after requesting access.",
+    "wan_hint": "Uses ppng.io for encrypted signaling and Cloudflare STUN. The peer and providers see IP addresses. PC approval required.",
+    "wan_invalid": "Open a complete, fresh invite link in your system browser.",
+    "wan_fail": "Connection failed or link expired. Check your network and request a new link. TURN may be required.",
+    "wan_done": "Session closed. Ask for a new link to reconnect."
   }
 }

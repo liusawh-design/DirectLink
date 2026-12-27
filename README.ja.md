@@ -1,18 +1,28 @@
-# DirectLink · v0.4.0
+# DirectLink · v0.5.0
 
 [公式サイト](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-信頼できる同一 LAN 内で、スマホや別のパソコンのブラウザーから Windows の画面を表示、操作できます。ホストがペアリングページを提供し、画面と入力は WebRTC で直接送信します。アカウントやクラウド中継は不要です。
+スマホのブラウザーから Windows を操作。LAN 内では QR、別の回線では一度限りのリンクを使い、毎回 PC で許可します。
 
-[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.4.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.4.0)
+[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.5.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.5.0)
 
 <a name="preview"></a>
+
+## ネット経由の接続 · ベータ
+
+旧版を終了し、「ネット経由」→「招待を作成」を選びます。リンク全体を個別に送るか QR を読み取り、標準ブラウザーで接続を依頼してください。相手と 6 桁の番号を確認し、PC で閲覧または操作を許可します。拒否、期限切れ、切断後は再招待が必要です。自動再接続はありません。
+
+<img src="screenshots/v05/pc-ja-wan.jpg" width="400" alt="ネット経由の接続 · ベータ 1"> <img src="screenshots/v05/pc-ja-link.jpg" width="400" alt="ネット経由の接続 · ベータ 2">
+
+固定コードと自動再接続は LAN 専用です。ネット経由のリンクは 5 分間有効です。
+
+GitHub Pages、ppng.io、Cloudflare STUN を使用し、相手とサービスに IP が見えます。リンクには鍵が含まれるため公開しないでください。公共 TURN は付属せず、接続は回線に依存します。Windows x64 署名なしベータ版。 [TURN · WebRTC](INTERNET.md)
 
 ## 画面プレビュー
 
 Windows 版でネットワーク選択、招待、接続履歴の配置を見直しました。招待コードは 4 桁ずつ、確認コードは 3 桁ずつ表示します。ブラウザー上部に権限と切断ボタン、下部にトラックパッド、キーボード、リモコンをまとめました。
 
-<img src="screenshots/v04/pc-ja-home.jpg" width="400" alt="このデバイス"> <img src="screenshots/v04/pc-ja-confirm.jpg" width="400" alt="権限の確認">
+<img src="screenshots/v05/pc-ja-home.jpg" width="400" alt="このデバイス"> <img src="screenshots/v04/pc-ja-confirm.jpg" width="400" alt="権限の確認">
 
 <img src="screenshots/v04/web-ja-pair.jpg" width="156" alt="ペアリング"> <img src="screenshots/v04/web-ja-confirm.jpg" width="156" alt="確認コード"> <img src="screenshots/v04/web-ja-remote.jpg" width="156" alt="リモコン"> <img src="screenshots/v04/web-ja-keyboard.jpg" width="156" alt="キーボード"> <img src="screenshots/v04/web-ja-settings.jpg" width="156" alt="設定">
 
@@ -29,7 +39,7 @@ Windows 版でネットワーク選択、招待、接続履歴の配置を見直
 
 ホストは Windows の表示言語、接続側はブラウザーの言語に従います。アプリ左下またはブラウザー上部で、接続中も権限を変えずに個別に切り替えられます。ローカル保存が可能な場合は選択が記憶されます。未対応の言語では英語で表示されます。
 
-## 接続方法
+## LAN 接続
 
 1. DirectLink.exe を実行し、スマホと同じサブネットの IPv4 アドレスを選んで「招待を開始」を押します。127.0.0.1 はローカルテスト専用です。
 2. QR コードを読み取るか、ブラウザーで表示されたアドレスを開き、8 桁の招待コードを入力します。
@@ -41,9 +51,9 @@ Windows 版でネットワーク選択、招待、接続履歴の配置を見直
 
 ## 制限とプライバシー
 
-信頼できるプライベート LAN 専用です。ペアリングページとシグナリングは HTTP を使うため、同一ネットワーク上で改ざんされるおそれがあります。TCP 48620 をインターネットに公開しないでください。WebRTC は LAN 内の UDP も使います。操作を許可するとマウスとキーボードを使えるため、事前に機密情報を閉じてください。独立したセキュリティ監査は未実施です。
+LAN 接続 · 信頼できるプライベート LAN 専用です。ペアリングページとシグナリングは HTTP を使うため、同一ネットワーク上で改ざんされるおそれがあります。TCP 48620 をインターネットに公開しないでください。WebRTC は LAN 内の UDP も使います。操作を許可するとマウスとキーボードを使えるため、事前に機密情報を閉じてください。独立したセキュリティ監査は未実施です。
 
-IPv4、Windows のメイン画面、同時接続 1 台のみ対応。スマホは操作側専用です。外部ネットワークからの接続、無人操作、音声、ファイル転送は非対応です。接続できない場合はサブネット、ゲスト Wi-Fi の端末間通信制限、ファイアウォール、WebRTC 対応状況を確認してください。
+IPv4、Windows のメイン画面、同時接続 1 台のみ対応。スマホは操作側専用です。無人操作、音声、ファイル転送は非対応です。接続できない場合はサブネット、ゲスト Wi-Fi の端末間通信制限、ファイアウォール、WebRTC 対応状況を確認してください。
 
 ## ソースから実行
 

@@ -90,7 +90,25 @@
     "start_label": "开启邀请",
     "open_label": "打开连接页",
     "standby": "等待扫码连接",
-    "help_close": "收起提示"
+    "help_close": "收起提示",
+    "wan": "跨网协助",
+    "wan_title": "用一次性链接连接",
+    "wan_intro": "适合手机用流量、电脑在家等不同网络场景。",
+    "wan_share": "仅将链接私发给可信的人，或让对方扫码，用系统浏览器打开。",
+    "wan_approve": "核实对方身份和 6 位确认码。每次都需在本机手动授权。",
+    "wan_limits": "链接 5 分钟内有效，不自动重连。受限网络可能需要自备 TURN 中继。",
+    "wan_privacy": "通过 ppng.io 交换加密连接信息，使用 Cloudflare STUN 探测网络。服务商和对方可见 IP。",
+    "wan_start": "创建跨网邀请",
+    "wan_ready": "等待对方打开链接",
+    "wan_time": "链接剩余 {seconds} 秒",
+    "wan_copy": "复制邀请链接",
+    "wan_copied": "链接已复制。请勿公开转发。",
+    "wan_clip": "复制失败，请重试或扫码。",
+    "wan_config": "请关闭已有邀请，检查 TURN 地址与凭据。",
+    "wan_failed": "跨网连接未成功。请检查网络和 ppng.io 是否可用，必要时配置 TURN，再创建新邀请。",
+    "wan_expired": "跨网邀请已过期，请重新创建。",
+    "wan_ended": "已结束，原链接失效。",
+    "wan_linking": "正在建立跨网连接…"
   },
   "web": {
     "web_title": "DirectLink · 远程协助",
@@ -162,6 +180,13 @@
     "screen": "远端画面",
     "tools": "鼠标工具",
     "close": "收起",
-    "tab": "制表"
+    "tab": "制表",
+    "wan": "远程协助　/　跨网邀请",
+    "wan_title": "一次性邀请",
+    "wan_prompt": "仅接受可信邀请。请求后，请与对方核对 6 位确认码。",
+    "wan_hint": "使用 ppng.io 交换加密连接信息及 Cloudflare STUN。对方和服务商可见 IP。每次需电脑端授权。",
+    "wan_invalid": "请在系统浏览器中打开电脑发来的完整新链接。",
+    "wan_fail": "连接失败或链接已失效。请检查网络，向对方索取新链接。受限网络可能需要 TURN。",
+    "wan_done": "会话已结束。再次连接需要新的邀请链接。"
   }
 }

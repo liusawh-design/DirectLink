@@ -41,7 +41,7 @@ class App:
         self.heading=u.label(self.bar,'',12,'#99adce',True,padx=u.p(25))
         self.menu=tk.Frame(self.bar,bg=NAV)
         self.menu.pack(fill='x',padx=u.p(12),pady=u.p(10))
-        u.label(self.bar,'LAN   /   v0.4.0',13,'#9caed2',face='Consolas',side='bottom',
+        u.label(self.bar,'WebRTC  /  v0.5.0',13,'#9caed2',face='Consolas',side='bottom',
                 padx=u.p(24),pady=(u.p(20),u.p(24)))
         self.selector=ttk.Combobox(self.bar,values=list(LANGUAGES.values()),state='readonly',
                                    width=12,font=u.font(14),style='Lang.TCombobox')
@@ -115,6 +115,8 @@ class App:
         h=self.host
         value=(self.t('restore' if h.auto else 'until') if h.fixed else
                self.t('remaining').format(seconds=max(0,int(h.expires-time.monotonic()))))
+        if h.invitation:
+            value=self.t('wan_time').format(seconds=max(0,int(h.invitation.until-time.monotonic())))
         if h.session and not h.session.mode:
             value=self.t('confirm_left').format(seconds=max(0,int(h.session.deadline-time.monotonic())))
         elif h.saved:
@@ -137,31 +139,33 @@ class App:
         h=self.host
         u=self.ui
         p=u.p
-        if h.session:
+        if h.invitation:
+            self.tab=3
+        elif h.session:
             self.tab=0
         if h.session or not h.runner:
             self.help_open=False
         self.root.title(self.t('title'))
         self.heading.configure(text=self.t('devices'))
         self.lang_label.configure(text='  '+self.t('language'))
-        state=(self.tab,self.lang,bool(h.session))
+        state=(self.tab,self.lang,bool(h.session),bool(h.invitation),bool(h.runner))
         if state!=self.menu_state:
             self.menu_state=state
             for child in self.menu.winfo_children():child.destroy()
-            for i,key in enumerate(('home','assist','history')):
-                u.button(self.menu,self.t(key),lambda i=i:self.switch(i),key,
-                         'selected' if i==self.tab else 'menu','top',bool(i and h.session),True)
+            for i,key in enumerate(('home','assist','history','wan')):
+                u.button(self.menu,self.t(key),lambda i=i:self.switch(i),'language' if i==3 else key,
+                         'selected' if i==self.tab else 'menu','top',bool((h.session or h.invitation) and i!=self.tab or i==3 and h.runner),True)
         self.update_status()
         for child in self.main.winfo_children():child.destroy()
         page=tk.Frame(self.main,bg=BG)
         page.pack(fill='x',padx=p(30),pady=(p(26),p(18)))
         header=u.row(page,pady=(0,p(22)))
-        u.label(header,self.t(('home','assist','history')[self.tab]),26,INK,True,side='left')
-        if self.tab==0:
+        u.label(header,self.t(('home','assist','history','wan')[self.tab]),26,INK,True,side='left')
+        if self.tab in (0,3):
             key='offline'
             if h.session:
                 key='active_'+h.session.mode if h.session.mode else 'pending'
-            elif h.runner:
+            elif h.runner or h.invitation:
                 key='inviting'
             tone,fg={'offline':('#e2e9f6','#425677'),'active_control':('#ffead9','#9a4818'),
                      'active_view':('#d9f4ed',GREEN)}.get(key,('#e0eaff','#2149bd'))
@@ -171,10 +175,15 @@ class App:
         if self.tab==1:self.assist_page(page)
         elif self.tab==2:self.history_page(page)
         elif h.session:self.session_page(page,h.session)
+        elif self.tab==3:self.online_page(page)
         elif h.runner:self.invite_page(page)
         else:self.home_page(page)
+        if self.tab==3:
+            note=h.info if h.info.startswith('wan_') or h.info=='capture_error' else 'wan_privacy'
+            u.label(page,self.t(note),13,GRAY if note=='wan_privacy' else INK,
+                    icon='shield',icon_size=17,wrap=551,pady=(p(17),0),padx=p(4))
         if not self.tab:
-            note=h.info if h.info and not h.session and not h.saved else 'boundary'
+            note=h.info if h.info and not h.info.startswith('wan_') and not h.session and not h.saved else 'boundary'
             u.label(page,self.t(note),13,GRAY,icon='shield',icon_size=17,wrap=575,
                     pady=(p(17),0),padx=p(4))
         self.root.update_idletasks()
@@ -280,6 +289,50 @@ class App:
             panel=u.block(card,LIGHT,10,14,12,fill='x',pady=(p(14),0))
             u.label(panel,self.t(self.help_key()),14,INK,wrap=515)
 
+    def online_page(self,page):
+        u=self.ui
+        p=u.p
+        invite=self.host.invitation
+        if not invite:
+            self.hero(page,self.t('wan_title'),self.t('wan_intro'))
+            card=self.card(page)
+            for i,key in enumerate(('wan_share','wan_approve','wan_limits'),1):
+                u.label(card,str(i)+'   '+self.t(key),15,INK,wrap=532,pady=(0,p(13)))
+            u.rule(card)
+            actions=u.row(card)
+            u.button(actions,self.t('wan_start'),self.start_online,'language',side='right')
+            return
+        card=self.card(page)
+        row=u.row(card)
+        qr=qrcode.QRCode(box_size=max(3,p(4)),border=4)
+        qr.add_data(invite.link)
+        self.qr=ImageTk.PhotoImage(qr.make_image(fill_color=NAV,back_color=WHITE).convert('RGB'))
+        tk.Label(row,image=self.qr,bg=WHITE,bd=0).pack(side='right')
+        copy=tk.Frame(row,bg=WHITE)
+        copy.pack(side='left',expand=True,fill='x')
+        u.label(copy,self.t('wan_ready'),20,INK,True,wrap=311)
+        u.label(copy,self.t('wan_share'),14,GRAY,wrap=307,pady=p(11))
+        u.label(copy,'',14,GREEN,True,'clock',16,wrap=298,var=self.status)
+        u.rule(card)
+        actions=u.row(card)
+        u.button(actions,self.t('close'),self.host.stop,'stop','danger',side='right')
+        def copy_link():
+            if self.host.invitation is invite and time.monotonic()<invite.until:
+                try:
+                    self.root.clipboard_clear()
+                    self.root.clipboard_append(invite.link)
+                    result.configure(text=self.t('wan_copied'))
+                except tk.TclError:
+                    result.configure(text=self.t('wan_clip'))
+        u.button(actions,self.t('wan_copy'),copy_link,'assist')
+        result=u.label(card,'',14,GRAY,wrap=540,pady=(p(10),0))
+
+    def start_online(self):
+        try:
+            self.host.invite_online()
+        except (RuntimeError,ValueError):
+            messagebox.showerror(self.t('start_error'),self.t('wan_config'))
+
     def session_page(self,page,s):
         u=self.ui
         p=u.p
@@ -289,7 +342,7 @@ class App:
         card=self.card(page)
         info=u.row(card)
         u.label(info,self.t('linked'),14,GRAY,icon='home',side='left')
-        u.label(info,s.ip,17,INK,True,face='Consolas',side='left',padx=p(12))
+        u.label(info,self.t('wan') if h.invitation else s.ip,17,INK,True,face=None if h.invitation else 'Consolas',side='left',padx=p(12))
         if s.resumed:
             u.label(info,self.t('resumed'),14,GREEN,True,side='right')
         u.rule(card)
@@ -302,7 +355,7 @@ class App:
             u.label(card,'',14,GRAY,var=self.status,anchor='center')
             u.label(card,self.t('approve_hint'),14,GRAY,wrap=530,anchor='center',pady=(p(18),0)).configure(justify='center')
         else:
-            u.label(card,self.t('connecting'),19,BLUE,True,icon='assist',pady=p(22))
+            u.label(card,self.t('wan_linking' if h.invitation else 'connecting'),19,BLUE,True,icon='assist',pady=p(22))
         actions=u.row(card,pady=(p(24),0))
         if s.channel and not s.mode:
             u.button(actions,self.t('view'),lambda:self.allow(s,'view'),'view',gap=10)
@@ -406,7 +459,8 @@ if __name__=='__main__':
                 if name not in page:
                     raise RuntimeError(code)
                 app.lang = code
-                app.draw()
+                app.switch(3)
+                app.switch(0)
             await app.host.start('127.0.0.1')
             Controls()
             app.root.update_idletasks()

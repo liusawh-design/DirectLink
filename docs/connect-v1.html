@@ -1,0 +1,858 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="directlink-internet" content="1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://ppng.io; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-text="web_title"></title>
+<style>
+:root{color-scheme:light;--blue:#3254ee;--text:#162546;--muted:#566987;--accent:linear-gradient(106deg,#2268fb,#4937ef);font:15px/1.5 "Segoe UI",system-ui,"Microsoft YaHei UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 66% 43%,#d8e5ff,transparent 55%),linear-gradient(120deg,#fff,#eff6ff 65%,#eaf0ff)}
+button,input,select{margin:0;min-width:0;font:inherit;color:inherit;border:1px solid transparent;border-radius:12px;outline-offset:3px;min-height:44px}
+button,select{cursor:pointer;touch-action:manipulation;transition:background-color .15s,box-shadow .15s,color .15s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;padding:10px 16px}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #659aff}
+button:enabled:active{filter:brightness(.9)}
+button::before,.langSelect::before,.notice::before,#ping::before{content:"";display:block;background:currentColor;width:20px;height:20px;flex:none;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat}
+button:not(.icon)::before{display:none}
+#home{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;max-width:1080px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) calc(5vw + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(5vw + env(safe-area-inset-left))}
+header,.brand,.langSelect,.notice{display:flex;align-items:center}
+header{justify-content:space-between;gap:12px}
+.brand{font-size:24px;font-weight:750;letter-spacing:-.045em;gap:10px}
+.brand svg{width:38px;height:38px}
+.langSelect{position:relative}
+.langSelect::before{position:absolute;left:12px;color:#405377;pointer-events:none;width:18px;height:18px}
+header select{background:#ffffffd9;border:1px solid #d5e0f0;min-height:42px;padding:7px 8px 7px 37px;border-radius:22px;font-size:14px}
+article{position:relative;align-self:center;display:grid;align-items:center;grid-template-columns:.95fr 1.05fr;background:#fff;border-radius:32px;overflow:hidden;border:1px solid #dfe8f9;box-shadow:0 26px 85px -29px #1e429737,0 4px 12px #1e429707;margin:44px 0 10vh}
+.art{position:relative;background:radial-gradient(ellipse at 95% 10%,#6398ff99,transparent 58%),linear-gradient(155deg,#102152,#1e40b7 58%,#3548ee);align-self:stretch;display:grid;align-items:center;overflow:hidden}
+.art::before{content:"";position:absolute;inset:0;background:radial-gradient(#eff8ff3b 1px,transparent 1px) 0 0/19px 19px;mask-image:linear-gradient(128deg,#000,transparent 70%)}
+.art svg{width:100%;position:relative;display:block;overflow:visible}
+.entry{padding:clamp(30px,4.3vw,60px) clamp(26px,4vw,55px);min-width:0}
+small{display:flex;align-items:center;gap:10px;color:#445ea5;font-weight:600;font-size:14px;text-wrap:balance}
+small::before{content:"";width:8px;height:8px;border-radius:50%;background:#3b5bff;box-shadow:0 0 0 4px #edf1ff;flex:none;margin-left:4px}
+#device{font-weight:720;font-size:clamp(25px,3.3vw,36px);letter-spacing:-.04em;line-height:1.28;margin:10px 0 17px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#msg{margin:0 0 18px;line-height:1.6;font-size:15px;color:#445570}
+#home[data-tone=busy] #msg{display:flex;align-items:center;gap:12px}
+#home[data-tone=busy] #msg::before,.ring{content:"";display:inline-block;flex:none;width:21px;height:21px;border-radius:50%;border:2.5px solid #d1ddff;border-top-color:#3554f3;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#home[data-tone=error] #msg{color:#9b2e3f;background:#fff0f2;border:1px solid #ffdade;border-radius:12px;padding:10px 14px}
+#home[data-tone=error] small::before{background:#db4052;box-shadow:0 0 0 4px #fff0f2}
+#pin,#code{border:1.5px solid #cedcfc;background:#f5f8ff;text-align:center;color:#183167;display:block;line-height:1.4;font:600 27px/1.4 Consolas,monospace;letter-spacing:.15em;width:100%;padding:11px;border-radius:14px;min-height:62px}
+#pin::placeholder{letter-spacing:.03em;color:#63759b;font:500 17px/1.5 "Segoe UI",system-ui,sans-serif}
+#pin:focus{border-color:#516dfc;background:white;box-shadow:0 0 0 4px #3359ff17;outline:none}
+#code:empty{display:none}
+#code span{margin-left:.42em}
+#code{font-size:clamp(30px,5vw,40px);color:#294ee2;letter-spacing:.18em;padding:15px 5px 15px calc(5px + .18em)}
+#home button{width:100%;font-size:16px;min-height:52px;margin-top:14px;border-radius:14px}
+#join{background:var(--accent);color:white;box-shadow:0 7px 18px #2549ed30}
+#cancel{background:#f1f4fb;color:#40547a;border-color:#e0e7f7}
+.notice{align-items:start;gap:10px;border-top:1px solid #e4ebf9;color:#566a89;margin:26px 0 0;padding:19px 0 0;line-height:1.65;font-size:13px}
+.notice::before{color:#5072c7;margin-top:1px;width:18px;height:18px}
+@media(max-width:790px){
+ #home{max-width:520px}
+ .brand{font-size:21px;gap:8px}.brand svg{width:34px;height:34px}
+ article{grid-template-columns:100%;border-radius:24px;margin:28px 0}
+ .art{height:clamp(125px,23dvh,202px);background:radial-gradient(ellipse at 90% 10%,#6797ff99,transparent 62%),linear-gradient(125deg,#142758,#2342b6 57%,#3959fe)}
+ .art svg{position:absolute;left:0;right:0;height:100%;transform:scale(1.19)}
+ .entry{padding:26px}
+ #device{font-size:29px;margin-bottom:12px}
+ #msg{margin-bottom:14px}
+ .notice{margin-top:22px;padding-top:15px}
+}
+@media(max-width:370px){
+ #home{padding-inline:12px}
+ header select{font-size:13px;padding-left:10px}
+ .langSelect::before{display:none}
+ .entry{padding:22px 18px}
+ #device{font-size:26px}
+ .art{height:120px}
+}
+@media(max-height:575px){
+ #home{padding-block:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-bottom))}
+ article{margin:14px 0 0}.art{display:none}
+ .entry{padding:20px 24px}
+ #device{font-size:24px;margin:6px 0}
+ #msg{margin-bottom:9px}#home button{margin-top:10px;min-height:44px}
+ #code,#pin{min-height:48px;font-size:22px;padding-block:6px}
+ .notice{margin-top:16px;padding-top:12px}
+}
+@media(min-width:620px) and (max-height:575px){
+ #home{max-width:1080px}
+ article{grid-template-columns:.85fr 1.15fr}
+ .art{display:grid;height:auto}.art svg{position:relative;transform:none;height:auto}
+}
+@media(max-width:619px) and (max-height:575px){article{grid-template-columns:100%}}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;color-scheme:dark;background:#0a1122;color:#f8faff;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage button,#stage select{font-size:14px;line-height:1.28;background-color:#263655;border:1px solid #405173;color:#f6f9ff;overflow-wrap:anywhere;min-height:44px;padding:9px 14px}
+#stage select{max-width:100%;cursor:pointer}
+#stage .active,#stage [aria-pressed=true],#stage #send,#stage #retryVideo,#stage #remote #playpause{background:var(--accent);border-color:#6f8eff;color:white}
+#stage button:enabled:active{background:#506adf}
+#stage button:focus-visible,#stage input:focus-visible,#stage select:focus-visible{outline-color:#9ec8ff;outline-offset:-2px}
+nav,footer,.line,.keys{display:flex;gap:8px;align-items:center;flex:none}
+nav,footer{padding:8px max(14px,2.1vw);background:#131f36}
+nav{border-bottom:1px solid #2a3854}
+nav .brand{font-size:18px;padding-right:18px;margin-right:8px;border-right:1px solid #3a4869;line-height:32px}
+nav .brand svg{height:30px;width:30px}
+#state{font-size:14px;font-weight:600;color:#63edc5;line-height:1.35;overflow-wrap:anywhere}
+#stage[data-mode=view] #state{color:#93ccff}
+#stage[data-mode=wait] #state{color:#d8e1fc}
+#ping{display:grid;grid-template-columns:auto auto auto;gap:6px;align-items:center;margin:0 auto 0 9px;color:#b8c8e7;font-size:12px;line-height:1.2}
+#ping::before{color:#82a8ff;width:17px;height:17px}
+#ms{font-size:13px;font-weight:600;color:#f4f7ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage #end{color:#ffeff2;background:#962e46;border-color:#c24c64}
+#stage nav button{flex:none;white-space:nowrap;min-width:44px}
+#screen{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;outline:none;background:radial-gradient(ellipse at 50% 55%,#132246,transparent 76%),#080f1e}
+#screen:focus-visible::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px #adcaff;pointer-events:none}
+video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:auto;touch-action:none;box-shadow:0 0 0 1px #ffffff0f,0 14px 36px #0004}
+#cursor{position:absolute;pointer-events:none;width:20px;height:20px;transform:translate(-50%,-50%);border:2px solid white;background:#3862f4b0;box-shadow:0 0 0 1px #151b3c,0 2px 6px #0007;border-radius:100%}
+#cursor:after{content:"";position:absolute;inset:5px;background:white;border-radius:100%}
+#waiting{position:absolute;inset:0;display:grid;align-content:safe center;justify-items:center;gap:16px;background:radial-gradient(ellipse at 50% 50%,#1c3062,#0b1427 78%);text-align:center;padding:14px;overflow:auto}
+#hint{max-width:28em;font-size:16px;text-wrap:balance}
+.ring{width:34px;height:34px;border:3px solid #92b5ff3b;border-top-color:#9ac4ff}
+#stage footer{justify-content:center;align-items:stretch;border-top:1px solid #2b3a58;gap:8px}
+#stage footer button{color:#d5e3fd;flex:1;max-width:154px;background-color:transparent;border-color:transparent;white-space:normal;gap:8px}
+#stage footer button::before{color:#a8c5ff}
+#stage footer button:is(.active,[aria-pressed=true]){background:#2c458b;color:white;border-color:#5473c7}
+#stage footer button:is(.active,[aria-pressed=true])::before{color:white}
+#stage[data-zoom=true] #zoom{color:#c1d7ff;background:#253757}
+.panel{padding:14px max(13px,calc((100% - 730px)/2)) 16px;background:linear-gradient(155deg,#1c2b49,#17233d);overflow:auto;flex:none;max-height:46vh;max-height:46dvh;box-shadow:inset 0 1px #ffffff12}
+.panel p,#count{color:#c0cee9;font-size:13px;line-height:1.5;text-align:center;margin:0 0 10px;text-wrap:balance}
+.panel #autoHint{margin:10px 0 0}
+.line,.keys{align-items:stretch;justify-content:center}
+#settings label{display:grid;gap:5px;flex:1;min-width:0;font-size:12px;font-weight:600;color:#c3d2f3}
+#settings .line{align-items:flex-end}
+#stage #full{max-width:35%;min-width:44px}
+#tools button,.keys button{flex:1}
+#stage #remote .line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#stage #remote button{grid-column:span 2;min-height:52px}
+#stage #remote #playpause{grid-column:span 4}
+#stage #remote [data-key]{grid-column:span 3}
+#stage #hideRemote{color:#ccdafa;background:#192742}
+#txt{flex:1;min-width:50px;padding:9px 13px;background:#0d1930;border-color:#4a6085;font-size:16px;cursor:text}
+#txt::placeholder{color:#9eadce}
+#count{display:block;margin:6px 0;font-size:12px;font-variant-numeric:tabular-nums}
+#count.error{color:#ffc7bc}
+@media(hover:hover){
+ #home button:enabled:hover{filter:brightness(1.08);box-shadow:0 7px 24px #2145df38}
+ #stage button:enabled:hover,#stage select:hover{background-color:#344a71;border-color:#637eae}
+ #stage #end:hover{background:#bc3957}
+ #stage #send:hover,#stage #remote #playpause:hover{filter:brightness(1.12)}
+}
+@media(max-width:820px){
+ nav .brand{display:none}
+ #stage button,#stage select{padding:8px 10px}
+ #stage footer button,#tools button{flex-direction:column;gap:4px;font-size:12px;padding:6px 3px}
+ #stage footer{gap:2px;padding:5px 7px}
+ #ping{grid-template-columns:auto;gap:1px;font-size:11px}
+ #ping::before{display:none}
+ #ms{font-size:12px}
+}
+@media(max-width:535px){
+ nav{padding:7px 9px;gap:6px}
+ #state{font-size:12px;padding-right:4px}
+ #ping{font-size:10px;margin-left:0}
+ #stage button,#stage select{font-size:13px;padding:8px 7px;gap:5px}
+ #stage footer button{padding:6px 1px;hyphens:auto}
+ #stage #remote button{padding:7px 4px;font-size:12px;gap:5px}
+ #stage #remote button::before{width:18px;height:18px}
+ #stage #remote :is([data-media^=volume],#hideRemote){flex-direction:column}
+ #stage #remote [data-media=volume_mute]{grid-column:span 2}
+ #stage #settings .line{gap:6px}
+ #stage #settings #full{font-size:12px}
+ .panel{padding:10px}
+ .panel p{font-size:12px}
+ .keys,.line{gap:6px}
+ #stage .keys button{padding:6px 1px;flex-direction:column;font-size:12px;gap:4px}
+ #stage #tools button{font-size:12px;padding:7px 1px}
+}
+@media(max-width:435px){
+ #stage nav button{font-size:12px}
+ #stage:lang(zh) nav button,#stage:lang(ja) nav button{min-width:54px;font-size:13px}
+ #stage nav button::before,#stage #full::before{display:none}
+ #stage footer button{font-size:11px;letter-spacing:-.015em}
+ #stage:lang(zh) footer button,#stage:lang(ja) footer button{font-size:12px}
+}
+@media(max-width:354px){
+ #stage nav button{padding-inline:6px}
+ #stage #settings select{font-size:12px;padding-inline:3px}
+ #stage #full{max-width:31%}
+ #stage:lang(en) footer button{font-size:10px}
+ .panel{padding:8px}
+}
+@media(max-height:485px){
+ #stage nav,#stage footer{padding:3px 8px}
+ #stage button,#stage select{min-height:36px;padding:5px 9px;font-size:13px}
+ #stage footer button,#stage #tools button{flex-direction:row;gap:6px;padding:5px 4px}
+ #stage #remote .line{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #stage #remote button{min-height:36px;padding:4px;gap:4px;font-size:12px}
+ #stage #remote #playpause{grid-column:span 6}
+ #stage #remote #hideRemote{grid-row:2;grid-column:9/13}
+ #stage #remote [data-key]{grid-column:span 4}
+ #stage #remote [data-media^=volume]{grid-column:span 2}
+ #stage #remote button::before{width:16px;height:16px}
+ .panel{padding-block:7px}
+ .panel p,#stage #autoHint,#count{margin:2px 0 5px;font-size:12px}
+ .keys,.line,#stage #remote .line{gap:5px}
+ #waiting{gap:8px}.ring{width:24px;height:24px}
+}
+@media(max-height:485px) and (max-width:670px){
+ #stage #remote button::before,#stage footer button::before{display:none}
+ #stage footer button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.langSelect{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M3%2012h18M12%203C6%208%206%2016%2012%2021C18%2016%2018%208%2012%203M21%2012a9%209%200%201%201-18%200a9%209%200%200%201%2018%200%22/%3E%3C/svg%3E")}
+.notice{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M12%202L21%206V11Q21%2018%2012%2022Q3%2018%203%2011V6ZM8%2012L11%2015L16%209%22/%3E%3C/svg%3E")}
+#ping{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M4%2020v-3M9%2020v-7M14%2020V9M19%2020V4%22/%3E%3C/svg%3E")}
+#more{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M3%207H7M11%207H21M3%2017H13M17%2017H21M11%207a2%202%200%201%201-4%200a2%202%200%201%201%204%200M17%2017a2%202%200%201%201-4%200a2%202%200%201%201%204%200%22/%3E%3C/svg%3E")}
+#end{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M12%202V12M6%205A9%209%200%201%200%2018%205%22/%3E%3C/svg%3E")}
+#full{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M3%209V3H9M15%203H21V9M21%2015V21H15M9%2021H3V15%22/%3E%3C/svg%3E")}
+#zoom{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M16%2016L21%2021M17%2010a7%207%200%201%201-14%200a7%207%200%201%201%2014%200M7%2010h6M10%207v6%22/%3E%3C/svg%3E")}
+#stage[data-zoom=true] #zoom{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M16%2016L21%2021M17%2010a7%207%200%201%201-14%200a7%207%200%201%201%2014%200M7%2010h6%22/%3E%3C/svg%3E")}
+#pad{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%204H19Q22%204%2022%207V17Q22%2020%2019%2020H5Q2%2020%202%2017V7Q2%204%205%204ZM2%2015H22M12%2015V20%22/%3E%3C/svg%3E")}
+#mouse{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%209a7%207%200%200%201%2014%200v6a7%207%200%200%201-14%200ZM12%206V10%22/%3E%3C/svg%3E")}
+#type{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M4%205H20Q22%205%2022%207V17Q22%2019%2020%2019H4Q2%2019%202%2017V7Q2%205%204%205ZM6%209H6.1M10%209h.1M14%209h.1M18%209h.1M6%2012H6.1M10%2012h.1M14%2012h.1M18%2012h.1M8%2015H16%22/%3E%3C/svg%3E")}
+#media{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M6%207a5%205%200%200%201%205-5H13a5%205%200%200%201%205%205V17a5%205%200%200%201-5%205H11a5%205%200%200%201-5-5ZM14.6%208a2.6%202.6%200%201%201-5.2%200a2.6%202.6%200%201%201%205.2%200M10%2014h.1M14%2014h.1M10%2017h.1M14%2017h.1%22/%3E%3C/svg%3E")}
+#drag{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M12%202V22M2%2012H22M8%206L12%202L16%206M8%2018L12%2022L16%2018M6%208L2%2012L6%2016M18%208L22%2012L18%2016%22/%3E%3C/svg%3E")}
+#right{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%209a7%207%200%200%201%2014%200v6a7%207%200%200%201-14%200ZM12%202V11M5%2011H19M15%206L17%208M15%208L16%209%22/%3E%3C/svg%3E")}
+#up{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M12%2020V4M5%2011L12%204L19%2011%22/%3E%3C/svg%3E")}
+#down{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M12%204V20M5%2013L12%2020L19%2013%22/%3E%3C/svg%3E")}
+#playpause,#retryVideo{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M3%204L14%2012L3%2020ZM17%205V19M21%205V19%22/%3E%3C/svg%3E")}
+[data-media=volume_mute]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M2%209H6L12%204V20L6%2015H2ZM16%209L22%2015M16%2015L22%209%22/%3E%3C/svg%3E")}
+[data-media=volume_up]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M2%209H6L12%204V20L6%2015H2ZM16%2012H22M19%209V15%22/%3E%3C/svg%3E")}
+[data-media=volume_down]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M2%209H6L12%204V20L6%2015H2ZM16%2012H22%22/%3E%3C/svg%3E")}
+#hideRemote{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%209L12%2016L19%209%22/%3E%3C/svg%3E")}
+[data-key=page_up]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M15%205L8%2012L15%2019%22/%3E%3C/svg%3E")}
+[data-key=page_down]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M9%205L16%2012L9%2019%22/%3E%3C/svg%3E")}
+#send{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M3%203L22%2012L3%2021L6%2012ZM6%2012H15%22/%3E%3C/svg%3E")}
+[data-key=enter]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M20%205V15H4M9%2010L4%2015L9%2020%22/%3E%3C/svg%3E")}
+[data-key=backspace]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M2%2012L8%205H22V19H8ZM12%209L18%2015M18%209L12%2015%22/%3E%3C/svg%3E")}
+[data-key=tab]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M3%2012H17M10%205L17%2012L10%2019M21%205V19%22/%3E%3C/svg%3E")}
+[data-key=esc]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%205L19%2019M5%2019L19%205%22/%3E%3C/svg%3E")}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="symbol" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="brand" x2=".85" y2="1"><stop stop-color="#4b8aff"/><stop offset="1" stop-color="#3826ec"/></linearGradient></defs>
+<rect width="48" height="48" rx="14" fill="url(#brand)"/>
+<path d="M24 14l2-2a7.2 7.2 0 0 1 10 10l-7 7a7 7 0 0 1-9.6.3M24 34l-2 2a7.2 7.2 0 0 1-10-10l7-7a7 7 0 0 1 9.6-.3" stroke="white" stroke-width="4.2" stroke-linecap="round"/></symbol></svg>
+<main id="home"><header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#symbol"/></svg>DirectLink</div><div class="langSelect"><select class="language"></select></div></header>
+<article><div class="art" aria-hidden="true">
+<svg viewBox="0 0 420 280" fill="none">
+<defs>
+ <linearGradient id="sky" x2=".9" y2="1"><stop stop-color="#afecff"/><stop offset=".52" stop-color="#5082ff"/><stop offset="1" stop-color="#3119bb"/></linearGradient>
+ <linearGradient id="fold" x1=".65" x2=".4" y2="1"><stop stop-color="#e9fbff"/><stop offset=".35" stop-color="#708bfd"/><stop offset="1" stop-color="#3721da"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#a1bce5"/><stop offset=".5" stop-color="#f3f9ff"/><stop offset="1" stop-color="#95a6df"/></linearGradient>
+ <clipPath id="display"><rect x="63" y="53" width="252" height="148" rx="8"/></clipPath>
+</defs>
+<g stroke="#b5daff" opacity=".22"><circle cx="202" cy="143" r="141"/><circle cx="202" cy="143" r="190"/><circle cx="202" cy="143" r="235"/></g>
+<ellipse cx="213" cy="226" rx="172" ry="12" fill="#081644" opacity=".25"/>
+<rect x="55" y="45" width="268" height="167" rx="15" fill="#111c4c" stroke="url(#metal)" stroke-width="3"/>
+<g clip-path="url(#display)">
+ <path fill="url(#sky)" d="M63 53H315V201H63Z"/>
+ <path d="M40 193C196 131 123 40 250 84S335 22 354 24V217H40Z" fill="url(#fold)"/>
+ <path d="M45 176C156 210 133 80 237 116S325 70 339 27V225H45Z" fill="url(#sky)"/>
+ <path d="M21 200C162 222 206 76 350 159V235H21Z" fill="url(#fold)"/>
+</g>
+
+<path d="M33 207H345Q345 220 327 220H51Q33 220 33 207Z" fill="url(#metal)"/>
+<path d="M165 207H213L210 212H168Z" fill="#8196c4"/>
+<rect x="278" y="92" width="87" height="155" fill="#0c1238" rx="19" stroke="url(#metal)" stroke-width="2.5"/>
+<rect x="283" y="97" width="77" height="145" rx="15" fill="#ecf4ff"/>
+<rect x="306" y="100" width="31" height="6" fill="#101937" rx="3"/>
+<rect x="308" y="235" width="27" height="2.5" rx="1.2" fill="#17254d"/>
+<path d="M210 124H235Q253 124 253 142V153Q253 170 270 170H302" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 8"/>
+<use href="#symbol" x="164" y="100" width="48" height="48"/>
+<use href="#symbol" x="305" y="153" width="33" height="33"/>
+</svg></div>
+<div class="entry">
+<small data-text="lan"></small><h2 id="device"></h2>
+<p id="msg" role="status"></p><div id="code" aria-live="polite"></div>
+<input id="pin" maxlength="8" inputmode="numeric" data-placeholder="pin" autocomplete="off">
+<button id="join" data-text="join"></button><button id="cancel" hidden data-text="cancel"></button>
+<p data-text="hint" class="notice"></p></div></article></main>
+<section id="stage" hidden>
+<nav>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#symbol"/></svg>DirectLink</div>
+<span id="state" role="status"></span>
+<div id="ping"><span data-text="rtt"></span><b id="ms">—</b></div>
+<button class="icon" id="more" data-text="more" aria-controls="settings"></button>
+<button class="icon" id="end" data-text="end"></button>
+</nav>
+<div class="panel" id="settings" hidden>
+<div class="line">
+<label><span data-text="language"></span><select class="language"></select></label>
+<label><span data-text="quality"></span><select id="width" data-label="quality">
+<option value="auto" data-text="auto"></option><option value="854" data-text="low"></option>
+<option selected value="1280" data-text="medium"></option><option value="1920" data-text="high"></option>
+</select></label><button class="icon" id="full" data-text="full"></button>
+</div><p data-text="autoHint" id="autoHint" hidden></p>
+</div>
+<div id="screen" tabindex="0" data-label="screen">
+<video muted playsinline autoplay></video><span id="cursor" hidden></span>
+<div id="waiting" role="status"><div class="ring" aria-hidden="true"></div><span id="hint" data-text="waiting"></span><button class="icon" id="retryVideo" data-text="play" hidden></button></div>
+</div>
+<div class="panel" id="tools" hidden>
+<p id="gestureHint"></p>
+<div class="line"><button class="icon" id="drag" data-text="drag"></button><button class="icon" id="right" data-text="right"></button><button class="icon" id="up" data-text="up"></button><button class="icon" id="down" data-text="down"></button></div>
+</div>
+<div class="panel" id="remote" hidden><p data-text="mediaHelp"></p>
+<div class="line">
+<button class="icon" id="playpause" data-media="play_pause" data-text="pause"></button>
+<button class="icon" data-media="volume_mute" data-text="mute"></button>
+<button class="icon" data-media="volume_down" data-text="quieter"></button>
+<button class="icon" data-media="volume_up" data-text="louder"></button>
+<button class="icon" id="hideRemote" data-text="close"></button>
+<button class="icon" data-key="page_up" data-text="prev"></button><button class="icon" data-key="page_down" data-text="next"></button>
+</div></div>
+<form class="panel" hidden id="keyboard">
+<div class="line"><input id="txt" data-placeholder="text" autocomplete="off" aria-describedby="count">
+<button class="icon" id="send" data-text="send"></button></div>
+<output id="count" for="txt"></output>
+<div class="keys"><button class="icon" type="button" data-key="enter" data-text="enter"></button><button class="icon" type="button" data-key="backspace" data-text="backspace"></button><button class="icon" type="button" data-key="tab" data-text="tab"></button><button class="icon" type="button" data-key="esc">Esc</button></div>
+</form>
+<footer>
+<button class="icon" id="zoom"></button>
+<button class="icon" id="pad" data-text="pad"></button>
+<button class="icon" id="mouse" data-text="tools" aria-controls="tools"></button>
+<button class="icon" id="type" data-text="type" aria-controls="keyboard"></button>
+<button class="icon" id="media" data-text="remote" aria-controls="remote"></button>
+</footer>
+</section>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video'),form=document.querySelector('form')
+const online=document.querySelector('meta[name="directlink-internet"]')!==null
+let invite,signalRequest
+let token='',until=0,retry,pulse=0,pc,ch,timer,watch,control=false,mode='',held=false
+const {names,messages}={"names": {"zh-CN": "简体中文", "zh-TW": "繁體中文", "en": "English", "ja": "日本語", "ko": "한국어"}, "messages": {"zh-CN": {"web_title": "DirectLink · 远程协助", "lan": "远程协助　/　局域网直连", "prompt": "输入电脑上的 8 位邀请码", "pin": "邀请码", "join": "请求连接 →", "cancel": "取消请求", "hint": "请在可信 Wi-Fi 下使用系统浏览器打开。双方确认后才会共享屏幕。离开页面可能导致连接中断。", "quality": "画质", "low": "流畅", "medium": "均衡", "high": "高清", "full": "全屏", "end": "断开", "zoom": "放大", "reset": "还原", "drag": "拖动", "right": "右键", "up": "上滚", "down": "下滚", "type": "键盘", "text": "输入文字后发送", "send": "发送", "enter": "回车", "backspace": "退格", "ended": "连接已结束，请重新连接", "recovering": "连接中断，正在恢复…", "disconnected": "已断开，请使用当前邀请码重新连接", "left": "已离开连接", "retry_timeout": "恢复超时，请重新连接", "digits": "请输入 8 位数字", "unsupported": "此浏览器未开放 WebRTC，请更换系统浏览器", "pending": "正在连接电脑…", "network": "连接超时，请检查 Wi-Fi 和电脑防火墙", "confirm_timeout": "确认超时", "confirm": "请与电脑核对确认码，并在电脑上选择权限", "active": "● 可控制", "readonly": "● 仅观看", "stopped": "电脑已结束共享，请重新连接", "invalid": "邀请码错误或已过期", "busy": "设备正在使用", "limit": "尝试过多，请一分钟后重试", "request_error": "请求失败，请重新扫码", "connection_error": "连接失败，请检查网络并重新扫码", "language": "语言", "pad": "触控板", "direct": "点按", "remote": "遥控器", "rtt": "网络往返", "more": "更多", "waiting": "等待首帧", "play": "点此播放画面", "slow": "画面还没就绪。可重试播放，或断开后检查网络。", "long": "超过 100 字符，请分段发送", "emptyText": "请输入文字", "mediaHelp": "媒体键控制播放器，翻页键作用于电脑当前窗口。", "pause": "播放 / 暂停", "mute": "静音", "louder": "音量 +", "quieter": "音量 −", "prev": "上一页", "next": "下一页", "auto": "自动", "padHelp": "单指移动光标，轻触点击。双指滚动，捏合缩放。", "help": "轻触点击，双指缩放。放大后单指平移。", "autoHint": "自动画质在连续操作时降至 854，停止后恢复到 1280。", "unavailable": "请使用浏览器全屏功能", "screen": "远端画面", "tools": "鼠标工具", "close": "收起", "tab": "制表", "wan": "远程协助　/　跨网邀请", "wan_title": "一次性邀请", "wan_prompt": "仅接受可信邀请。请求后，请与对方核对 6 位确认码。", "wan_hint": "使用 ppng.io 交换加密连接信息及 Cloudflare STUN。对方和服务商可见 IP。每次需电脑端授权。", "wan_invalid": "请在系统浏览器中打开电脑发来的完整新链接。", "wan_fail": "连接失败或链接已失效。请检查网络，向对方索取新链接。受限网络可能需要 TURN。", "wan_done": "会话已结束。再次连接需要新的邀请链接。"}, "zh-TW": {"web_title": "DirectLink · 遠端協助", "lan": "遠端協助　/　區域網路直連", "prompt": "輸入電腦上的 8 位邀請碼", "pin": "邀請碼", "join": "要求連線 →", "cancel": "取消要求", "hint": "請在可信任的 Wi-Fi 下使用系統瀏覽器開啟。雙方確認後才會分享螢幕。離開頁面可能導致斷線。", "quality": "畫質", "low": "流暢", "medium": "均衡", "high": "高畫質", "full": "全螢幕", "end": "中斷", "zoom": "放大", "reset": "還原", "drag": "拖曳", "right": "右鍵", "up": "上捲", "down": "下捲", "type": "鍵盤", "text": "輸入文字後傳送", "send": "傳送", "enter": "換行", "backspace": "退格", "ended": "連線已結束，請重新連線", "recovering": "連線中斷，正在恢復…", "disconnected": "已中斷，請使用目前的邀請碼重新連線", "left": "已離開連線", "retry_timeout": "恢復逾時，請重新連線", "digits": "請輸入 8 位數字", "unsupported": "此瀏覽器不支援 WebRTC，請改用系統瀏覽器", "pending": "正在連線到電腦…", "network": "連線逾時，請檢查 Wi-Fi 和電腦防火牆", "confirm_timeout": "確認逾時", "confirm": "請與電腦核對確認碼，並在電腦上選擇權限", "active": "● 可控制", "readonly": "● 僅觀看", "stopped": "電腦已結束分享，請重新連線", "invalid": "邀請碼錯誤或已失效", "busy": "裝置使用中", "limit": "嘗試次數過多，請一分鐘後重試", "request_error": "要求失敗，請重新掃碼", "connection_error": "連線失敗，請檢查網路並重新掃碼", "language": "語言", "pad": "觸控板", "direct": "點按", "remote": "遙控器", "rtt": "網路往返", "more": "更多", "waiting": "等待首幀", "play": "點此播放畫面", "slow": "畫面尚未就緒。可重試播放，或中斷後檢查網路。", "long": "超過 100 字元，請分段傳送", "emptyText": "請輸入文字", "mediaHelp": "媒體鍵控制播放器，翻頁鍵作用於電腦目前的視窗。", "pause": "播放 / 暫停", "mute": "靜音", "louder": "音量 +", "quieter": "音量 −", "prev": "上一頁", "next": "下一頁", "auto": "自動", "padHelp": "單指移動游標，輕觸點擊。雙指捲動，捏合縮放。", "help": "輕觸點擊，雙指縮放。放大後單指平移。", "autoHint": "自動畫質在連續操作時降至 854，停止後恢復到 1280。", "unavailable": "請使用瀏覽器全螢幕功能", "screen": "遠端畫面", "tools": "滑鼠工具", "close": "收合", "tab": "定位", "wan": "遠端協助　/　跨網邀請", "wan_title": "一次性邀請", "wan_prompt": "僅接受信任的邀請。請求後請與對方核對 6 位確認碼。", "wan_hint": "使用 ppng.io 交換加密連線資訊及 Cloudflare STUN。對方和服務商可見 IP。每次需電腦端授權。", "wan_invalid": "請在系統瀏覽器中開啟電腦傳來的完整新連結。", "wan_fail": "連線失敗或連結已失效。請檢查網路並索取新連結。受限網路可能需要 TURN。", "wan_done": "工作階段已結束。再次連線需要新的邀請連結。"}, "en": {"web_title": "DirectLink · Remote help", "lan": "Remote help / Direct LAN connection", "prompt": "Enter the 8-digit code shown on the PC.", "pin": "Invite code", "join": "Request access →", "cancel": "Cancel request", "hint": "Use your system browser on trusted Wi-Fi. Sharing starts after approval. Leaving this page may disconnect you.", "quality": "Quality", "low": "Smooth", "medium": "Balanced", "high": "HD", "full": "Full screen", "end": "Disconnect", "zoom": "Zoom in", "reset": "Reset zoom", "drag": "Drag", "right": "Right-click", "up": "Scroll up", "down": "Scroll down", "type": "Keyboard", "text": "Type a message", "send": "Send", "enter": "Enter", "backspace": "Backspace", "ended": "Session ended. Connect again.", "recovering": "Connection lost. Reconnecting…", "disconnected": "Disconnected. Use the current code to reconnect.", "left": "You left the session.", "retry_timeout": "Recovery timed out. Connect again.", "digits": "Enter exactly 8 digits.", "unsupported": "WebRTC unavailable. Try your system browser.", "pending": "Connecting to the PC…", "network": "Connection timed out. Check Wi-Fi and the PC firewall.", "confirm_timeout": "Approval timed out.", "confirm": "Match this code with the PC, then choose access on the PC.", "active": "● In control", "readonly": "● View only", "stopped": "The PC stopped sharing. Connect again.", "invalid": "Invalid or expired code.", "busy": "The device is busy.", "limit": "Too many attempts. Retry in one minute.", "request_error": "Request failed. Scan again.", "connection_error": "Connection failed. Check the network and scan again.", "language": "Language", "pad": "Trackpad", "direct": "Direct", "remote": "Remote", "rtt": "Network RTT", "more": "More", "waiting": "Waiting for video", "play": "Tap to play video", "slow": "No video yet. Retry playback or disconnect and check the network.", "long": "Over 100 characters. Split your text.", "emptyText": "Enter text", "mediaHelp": "Media keys control playback. Page keys go to the focused PC window.", "pause": "Play / pause", "mute": "Mute", "louder": "Volume +", "quieter": "Volume −", "prev": "Page up", "next": "Page down", "auto": "Auto", "padHelp": "Slide to move, tap to click. Two fingers scroll or pinch to zoom.", "help": "Tap to click. Pinch to zoom, then drag to pan.", "autoHint": "Auto uses 854 during sustained input, then returns to 1280.", "unavailable": "Use your browser’s full screen mode", "screen": "Remote screen", "tools": "Mouse", "close": "Close", "tab": "Tab", "wan": "Remote help / Internet", "wan_title": "One-time invitation", "wan_prompt": "Only proceed if you trust the sender. Compare the six digits after requesting access.", "wan_hint": "Uses ppng.io for encrypted signaling and Cloudflare STUN. The peer and providers see IP addresses. PC approval required.", "wan_invalid": "Open a complete, fresh invite link in your system browser.", "wan_fail": "Connection failed or link expired. Check your network and request a new link. TURN may be required.", "wan_done": "Session closed. Ask for a new link to reconnect."}, "ja": {"web_title": "DirectLink · リモート支援", "lan": "リモート支援 / LAN 直接接続", "prompt": "パソコンの 8 桁の招待コードを入力してください。", "pin": "招待コード", "join": "接続をリクエスト →", "cancel": "キャンセル", "hint": "信頼できる Wi-Fi で標準ブラウザーを使用してください。承認後に共有が始まります。ページを離れると切断される場合があります。", "quality": "画質", "low": "軽量", "medium": "標準", "high": "高画質", "full": "全画面", "end": "切断", "zoom": "拡大", "reset": "元に戻す", "drag": "ドラッグ", "right": "右クリック", "up": "上へ", "down": "下へ", "type": "キーボード", "text": "テキストを入力", "send": "送信", "enter": "Enter", "backspace": "削除", "ended": "接続が終了しました。再接続してください。", "recovering": "接続が切れました。復元中…", "disconnected": "切断しました。現在の招待コードで再接続してください。", "left": "接続を終了しました。", "retry_timeout": "復元がタイムアウトしました。再接続してください。", "digits": "数字を 8 桁入力してください。", "unsupported": "WebRTC が利用できません。標準ブラウザーをお試しください。", "pending": "パソコンに接続中…", "network": "接続がタイムアウトしました。Wi-Fi とファイアウォールを確認してください。", "confirm_timeout": "確認がタイムアウトしました。", "confirm": "パソコンの確認コードと照合し、パソコンで権限を選択してください。", "active": "● 操作可", "readonly": "● 閲覧のみ", "stopped": "パソコン側で共有を終了しました。再接続してください。", "invalid": "招待コードが無効または期限切れです。", "busy": "デバイスは使用中です。", "limit": "試行回数が多すぎます。1 分後にお試しください。", "request_error": "リクエストに失敗しました。再スキャンしてください。", "connection_error": "接続失敗。ネットワークを確認し、再スキャンしてください。", "language": "言語", "pad": "パッド", "direct": "タップ", "remote": "リモコン", "rtt": "往復時間", "more": "その他", "waiting": "映像待ち", "play": "映像を再生", "slow": "映像が届きません。再生を試すか、切断してネットワークを確認してください。", "long": "100 文字以内に分けてください", "emptyText": "文字を入力", "mediaHelp": "メディアキーは再生、ページキーは PC のアクティブな画面に作用します。", "pause": "再生 / 一時停止", "mute": "ミュート", "louder": "音量 +", "quieter": "音量 −", "prev": "前ページ", "next": "次ページ", "auto": "自動", "padHelp": "指で移動、タップでクリック。2 本指でスクロール、ピンチで拡大。", "help": "タップでクリック。ピンチで拡大し、指で画面を移動します。", "autoHint": "自動は連続操作中に 854 に下げ、停止後に 1280 に戻します。", "unavailable": "ブラウザーの全画面機能を使用してください", "screen": "リモート画面", "tools": "マウス", "close": "閉じる", "tab": "Tab", "wan": "リモート支援 / ネット経由", "wan_title": "一度限りの招待", "wan_prompt": "信頼できる相手のみ接続し、リクエスト後に 6 桁の番号を照合してください。", "wan_hint": "暗号化した接続情報を ppng.io で交換し、Cloudflare STUN を使用。相手とサービスに IP が見えます。PC の許可が必要です。", "wan_invalid": "新しい招待リンク全体を標準ブラウザーで開いてください。", "wan_fail": "接続できないか期限切れです。回線を確認し、新しいリンクを依頼してください。TURN が必要な場合があります。", "wan_done": "終了しました。再接続には新しい招待が必要です。"}, "ko": {"web_title": "DirectLink · 원격 지원", "lan": "원격 지원 / LAN 직접 연결", "prompt": "PC에 표시된 8자리 초대 코드를 입력하세요.", "pin": "초대 코드", "join": "연결 요청 →", "cancel": "요청 취소", "hint": "신뢰하는 Wi-Fi에서 기본 브라우저로 여세요. 승인 후 화면 공유가 시작됩니다. 페이지를 벗어나면 연결이 끊길 수 있습니다.", "quality": "화질", "low": "원활", "medium": "균형", "high": "고화질", "full": "전체 화면", "end": "연결 끊기", "zoom": "확대", "reset": "원래 크기", "drag": "드래그", "right": "우클릭", "up": "위로", "down": "아래로", "type": "키보드", "text": "텍스트 입력", "send": "전송", "enter": "Enter", "backspace": "지우기", "ended": "연결이 종료되었습니다. 다시 연결하세요.", "recovering": "연결이 끊겼습니다. 복원 중…", "disconnected": "연결이 끊겼습니다. 현재 초대 코드로 다시 연결하세요.", "left": "세션에서 나갔습니다.", "retry_timeout": "복원 시간이 초과되었습니다. 다시 연결하세요.", "digits": "숫자 8자리를 입력하세요.", "unsupported": "WebRTC를 사용할 수 없습니다. 기본 브라우저를 사용하세요.", "pending": "PC에 연결 중…", "network": "연결 시간 초과. Wi-Fi와 PC 방화벽을 확인하세요.", "confirm_timeout": "승인 시간이 초과되었습니다.", "confirm": "PC와 확인 코드를 대조한 후 PC에서 권한을 선택하세요.", "active": "● 제어 가능", "readonly": "● 보기 전용", "stopped": "PC가 공유를 종료했습니다. 다시 연결하세요.", "invalid": "초대 코드가 잘못되었거나 만료되었습니다.", "busy": "기기가 사용 중입니다.", "limit": "시도 횟수가 너무 많습니다. 1분 후 다시 시도하세요.", "request_error": "요청 실패. 다시 스캔하세요.", "connection_error": "연결 실패. 네트워크를 확인하고 다시 스캔하세요.", "language": "언어", "pad": "터치패드", "direct": "직접 터치", "remote": "리모컨", "rtt": "왕복 시간", "more": "더 보기", "waiting": "영상 대기", "play": "영상 재생", "slow": "영상이 없습니다. 재생을 다시 시도하거나 연결을 끊고 네트워크를 확인하세요.", "long": "100자 이내로 나눠 보내세요", "emptyText": "텍스트 입력", "mediaHelp": "미디어 키는 재생을 제어하고 페이지 키는 PC의 활성 창에 전달됩니다.", "pause": "재생 / 일시 정지", "mute": "음소거", "louder": "음량 +", "quieter": "음량 −", "prev": "이전 페이지", "next": "다음 페이지", "auto": "자동", "padHelp": "밀어서 이동하고 탭하여 클릭하세요. 두 손가락으로 스크롤하거나 확대하세요.", "help": "탭하여 클릭하고 두 손가락으로 확대 후 한 손가락으로 이동하세요.", "autoHint": "자동 모드는 연속 동작 시 854로 낮추고 멈추면 1280으로 복원합니다.", "unavailable": "브라우저의 전체 화면을 사용하세요", "screen": "원격 화면", "tools": "마우스", "close": "닫기", "tab": "Tab", "wan": "원격 지원 / 인터넷", "wan_title": "일회용 초대", "wan_prompt": "신뢰하는 초대만 수락하고 요청 후 6자리 코드를 대조하세요.", "wan_hint": "ppng.io를 통해 암호화된 연결 정보를 교환하며 Cloudflare STUN을 사용합니다. 상대와 서비스에 IP가 표시되며 PC 승인이 필요합니다.", "wan_invalid": "기본 브라우저에서 새 초대 링크 전체를 여세요.", "wan_fail": "연결 실패 또는 링크 만료. 네트워크를 확인하고 새 링크를 요청하세요. TURN이 필요할 수 있습니다.", "wan_done": "세션이 종료되었습니다. 다시 연결하려면 새 초대가 필요합니다."}}}
+const selectors=document.querySelectorAll('.language')
+function detect(tag){
+ const parts=tag.toLowerCase().replaceAll('_','-').split('-')
+ if(parts[0]==='zh')return !parts.includes('hans')&&parts.some(v=>['hant','tw','hk','mo'].includes(v))?'zh-TW':'zh-CN'
+ return Object.hasOwn(names,parts[0])?parts[0]:'en'
+}
+let lang=detect(navigator.language||'en'),statusKey='prompt'
+try{
+ const saved=localStorage.getItem('DirectLink.language')
+ if(Object.hasOwn(names,saved))lang=saved
+}catch{}
+const t=key=>messages[lang][key]
+function message(key){
+ statusKey=key
+ const busy=['pending','recovering'].includes(key)
+ const neutral=['wan_prompt','wan_done','prompt','confirm','ended','disconnected','left','stopped'].includes(key)
+ $('home').dataset.tone=busy?'busy':neutral?'normal':'error'
+ $('pin').setAttribute('aria-invalid',String(['digits','invalid'].includes(key)))
+ $('msg').textContent=t(key)
+}
+const surface=$('screen')
+const pointers=new Map()
+const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n))
+const controlKeys=new Set(['move','click','right','down','up','key','text','wheel','media','release'])
+let ready=false, pad=false, cursor={x:.5,y:.5}, zoom=1, shiftX=0, shiftY=0
+let vw=0,vh=0,start=null,pair=null,suppress=false,pendingMove,moveFrame
+let firstFrameTimer,frameRequest,qualityTimer,qualityStart=0,currentWidth=1280,videoGeneration=0
+
+function renderState(){
+ message(statusKey)
+ $('stage').dataset.mode=!ready?'wait':control?'control':'view'
+ $('stage').dataset.zoom=String(zoom>1)
+ $('zoom').textContent=t(zoom>1?'reset':'zoom')
+ $('state').textContent=t(!ready?'waiting':control?'active':'readonly')
+ $('gestureHint').textContent=t(pad?'padHelp':'help')
+ $('pad').title=t(pad?'direct':'padHelp')
+ $('pad').setAttribute('aria-pressed',String(pad))
+ $('zoom').disabled=!ready
+ for(const id of ['pad','mouse','type','media'])$(id).hidden=!control||!ready
+ $('cursor').hidden=!control||!ready||!pad
+ textCount()
+}
+function panel(id){
+ cancelGesture()
+ for(const button of document.querySelectorAll('[aria-controls]')){
+  const target=$(button.getAttribute('aria-controls'))
+  target.hidden=target.id!==id||!target.hidden
+  button.setAttribute('aria-expanded',String(!target.hidden))
+  button.classList.toggle('active',!target.hidden)
+ }
+ if(!form.hidden)$('txt').focus()
+}
+for(const button of document.querySelectorAll('[aria-controls]')){
+ button.onclick=()=>panel(button.getAttribute('aria-controls'))
+}
+$('hideRemote').onclick=()=>panel()
+function stopVideo(){
+ cancelGesture()
+ videoGeneration++
+ clearTimeout(firstFrameTimer)
+ clearTimeout(qualityTimer)
+ clearInterval(timer)
+ qualityStart=0
+ if(frameRequest!=null)v.cancelVideoFrameCallback?.(frameRequest)
+ frameRequest=null
+ v.onloadeddata=v.onplaying=null
+ ready=control=pad=false
+ $('txt').value=''
+ $('ms').textContent='—'
+ $('waiting').hidden=false
+ $('retryVideo').hidden=true
+ $('hint').dataset.text='waiting'
+ $('hint').textContent=t('waiting')
+ panel()
+ zoom=1
+ shiftX=shiftY=0
+ cursor={x:.5,y:.5}
+ v.srcObject=null
+ renderState()
+}
+function playVideo(){
+ const generation=videoGeneration
+ function retryVideo(){
+  if(generation!==videoGeneration||ready)return
+  $('hint').dataset.text='slow'
+  $('hint').textContent=t('slow')
+  $('retryVideo').hidden=false
+ }
+ clearTimeout(firstFrameTimer)
+ firstFrameTimer=setTimeout(retryVideo,6500)
+ v.play().catch(retryVideo)
+}
+$('retryVideo').onclick=playVideo
+function enterSession(d){
+ const ongoing=!$('stage').hidden
+ token=d.token||''
+ until=0
+ pulse=Date.now()
+ clearTimeout(watch)
+ control=d.mode==='control'
+ $('home').hidden=true
+ $('stage').hidden=false
+ if(!control){
+  cancelGesture()
+  pad=false
+  $('txt').value=''
+  panel()
+ }
+ renderState()
+ if(ongoing)return
+ const generation=++videoGeneration
+ function display(){
+  if(generation!==videoGeneration||!v.videoWidth||ready)return
+  ready=true
+  clearTimeout(firstFrameTimer)
+  $('waiting').hidden=true
+  layout()
+  renderState()
+ }
+ if(v.requestVideoFrameCallback)frameRequest=v.requestVideoFrameCallback(display)
+ else{
+  v.onloadeddata=v.onplaying=display
+  if(v.readyState>=2)display()
+ }
+ $('width').onchange()
+ playVideo()
+ clearInterval(timer)
+ timer=setInterval(()=>Date.now()-pulse>12000?lost():send('ping',{t:Date.now()}),2000)
+}
+function quality(value){
+ if(send('width',{v:value}))currentWidth=value
+}
+$('width').onchange=()=>{
+ clearTimeout(qualityTimer)
+ qualityStart=0
+ const auto=$('width').value==='auto'
+ $('autoHint').hidden=!auto
+ quality(auto?1280:+$('width').value)
+}
+// Only continuous input in Auto lowers the stream width.
+function activity(){
+ if($('width').value!=='auto')return
+ const now=performance.now()
+ if(!qualityStart)qualityStart=now
+ if(now-qualityStart>350&&currentWidth!==854)quality(854)
+ clearTimeout(qualityTimer)
+ qualityTimer=setTimeout(()=>{
+  qualityStart=0
+  if(currentWidth===854&&$('width').value==='auto')quality(1280)
+ },1800)
+}
+$('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else if($('stage').requestFullscreen)await $('stage').requestFullscreen()
+  else throw Error()
+  panel()
+ }catch{ $('full').textContent=t('unavailable') }
+}
+// Fit the video content, then zoom and clamp within the visible surface.
+function layout(){
+ if(!v.videoWidth||!surface.clientHeight||!surface.clientWidth)return
+ const w=surface.clientWidth,h=surface.clientHeight
+ const scale=Math.min(w/v.videoWidth,h/v.videoHeight)*zoom
+ vw=v.videoWidth*scale
+ vh=v.videoHeight*scale
+ const mx=Math.max(0,(vw-w)/2),my=Math.max(0,(vh-h)/2)
+ shiftX=clamp(shiftX,-mx,mx)
+ shiftY=clamp(shiftY,-my,my)
+ Object.assign(v.style,{width:vw+'px',height:vh+'px',left:w/2+shiftX+'px',top:h/2+shiftY+'px'})
+ showCursor()
+}
+function showCursor(){
+ $('cursor').style.left=surface.clientWidth/2+shiftX+(cursor.x-.5)*vw+'px'
+ $('cursor').style.top=surface.clientHeight/2+shiftY+(cursor.y-.5)*vh+'px'
+}
+function point(e){
+ const r=v.getBoundingClientRect()
+ const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ return x>=0&&x<=1&&y>=0&&y<=1?{x,y}:null
+}
+$('zoom').onclick=()=>{
+ cancelGesture()
+ zoom=zoom>1?1:2
+ shiftX=shiftY=0
+ layout()
+ renderState()
+}
+$('pad').onclick=()=>{
+ cancelGesture()
+ pad=!pad
+ if(pad){
+  cursor=point({clientX:surface.getBoundingClientRect().left+surface.clientWidth/2,
+                clientY:surface.getBoundingClientRect().top+surface.clientHeight/2})||{x:.5,y:.5}
+  showCursor()
+ }
+ renderState()
+}
+function setMode(m){
+ mode=m
+ for(const id of ['drag','right'])$(id).setAttribute('aria-pressed',String(mode===id))
+}
+for(const id of ['drag','right'])$(id).onclick=()=>setMode(mode===id?'':id)
+function cancelMove(){
+ cancelAnimationFrame(moveFrame)
+ pendingMove=null
+}
+function queueMove(q){
+ if(!pendingMove)moveFrame=requestAnimationFrame(()=>{
+  if(pendingMove&&ch?.bufferedAmount<16384)send('move',pendingMove)
+  pendingMove=null
+ })
+ pendingMove=q
+ activity()
+}
+function releaseDrag(){
+ cancelMove()
+ if(held)send('release')
+ held=false
+}
+function cancelGesture(){
+ releaseDrag()
+ pointers.clear()
+ cancelAnimationFrame(pairFrame)
+ pairFrame=null
+ start=pair=null
+ suppress=false
+ setMode('')
+}
+function pairInfo(){
+ const [a,b]=[...pointers.values()]
+ const r=surface.getBoundingClientRect()
+ return {x:(a.x+b.x)/2-r.left-r.width/2,y:(a.y+b.y)/2-r.top-r.height/2,
+         dist:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+let pairFrame
+// Read both contacts together, once per display frame.
+function twoFingers(){
+ cancelAnimationFrame(pairFrame)
+ pairFrame=null
+ if(!pair||pointers.size!==2)return
+ const q=pairInfo()
+ if(!pair.action){
+  if(Math.abs(q.dist-pair.dist)>Math.max(8,Math.hypot(q.x-pair.x,q.y-pair.y)))pair.action='pinch'
+  else if(Math.hypot(q.x-pair.x,q.y-pair.y)>10)pair.action=pad?'scroll':'pan'
+  else return
+ }
+ if(pair.action==='scroll'){
+  const steps=Math.trunc((q.y-pair.lastY)/32)
+  if(steps){send('wheel',{v:clamp(steps,-4,4)});pair.lastY=q.y;activity()}
+  return
+ }
+ zoom=pair.action==='pan'?pair.zoom:clamp(pair.zoom*q.dist/pair.dist,1,4)
+ const ratio=zoom/pair.zoom
+ shiftX=q.x-(pair.x-pair.sx)*ratio
+ shiftY=q.y-(pair.y-pair.sy)*ratio
+ layout()
+ $('stage').dataset.zoom=String(zoom>1)
+ $('zoom').textContent=t(zoom>1?'reset':'zoom')
+}
+surface.oncontextmenu=e=>e.preventDefault()
+surface.onpointerdown=e=>{
+ if(!ready||(e.button!==0&&e.button!==2))return
+ surface.focus({preventScroll:true})
+ surface.setPointerCapture(e.pointerId)
+ const x=e.clientX,y=e.clientY
+ cancelMove()
+ pointers.set(e.pointerId,{x,y})
+ if(pointers.size>1){
+  releaseDrag()
+  suppress=true
+  start=null
+  setMode('')
+  const q=pairInfo()
+  pair=pointers.size===2?{...q,zoom,sx:shiftX,sy:shiftY,lastY:q.y}:null
+  return
+ }
+ if(suppress)return
+ const q=pad?cursor:point(e)
+ start={x,y,sx:shiftX,sy:shiftY,q,moved:false}
+ if(control&&q&&mode==='drag')held=send('down',q)
+}
+surface.onpointermove=e=>{
+ if(!ready)return
+ if(!pointers.has(e.pointerId)){
+  if(control&&!pad&&e.pointerType==='mouse'&&!pointers.size&&!e.buttons){
+   const q=point(e)
+   if(q)queueMove(q)
+  }
+  return
+ }
+ const old=pointers.get(e.pointerId)
+ const x=e.clientX,y=e.clientY
+ pointers.set(e.pointerId,{x,y})
+ if(suppress){
+  if(pair&&pointers.size===2&&!pairFrame)pairFrame=requestAnimationFrame(twoFingers)
+  return
+ }
+ if(!start)return
+ const dx=x-start.x,dy=y-start.y
+ if(Math.hypot(dx,dy)>(e.pointerType==='mouse'?4:9))start.moved=true
+ if(!start.moved&&!held)return
+ if(pad&&control){
+  const scale=Math.max(220,Math.min(surface.clientWidth,surface.clientHeight))
+  cursor={x:clamp(cursor.x+(x-old.x)/scale),y:clamp(cursor.y+(y-old.y)/scale)}
+  const px=(cursor.x-.5)*vw,py=(cursor.y-.5)*vh
+  const mx=surface.clientWidth/2-12,my=surface.clientHeight/2-12
+  shiftX=clamp(shiftX,-mx-px,mx-px)
+  shiftY=clamp(shiftY,-my-py,my-py)
+  layout()
+  queueMove(cursor)
+ }else if(held&&control){
+  const q=point(e)
+  if(q)queueMove(q)
+ }else if(zoom>1){
+  shiftX=start.sx+dx
+  shiftY=start.sy+dy
+  layout()
+ }
+}
+surface.onpointerup=e=>{
+ if(pairFrame&&pointers.size===2)twoFingers()
+ if(!pointers.delete(e.pointerId))return
+ if(suppress){
+  pair=null
+  if(!pointers.size)cancelGesture()
+  return
+ }
+ cancelMove()
+ const q=pad?cursor:point(e)
+ if(held){
+  if(q)send('up',q)
+  else send('release')
+  held=false
+ }else if(control&&q&&start?.q&&!start.moved&&
+     Math.hypot(e.clientX-start.x,e.clientY-start.y)<=(e.pointerType==='mouse'?4:9)){
+  send(mode==='right'||e.button===2?'right':'click',q)
+ }else if(start?.moved&&pad&&control)send('move',cursor)
+ cancelGesture()
+}
+surface.onlostpointercapture=e=>{if(pointers.has(e.pointerId))cancelGesture()}
+surface.onpointercancel=cancelGesture
+window.addEventListener('blur',cancelGesture)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture()})
+window.addEventListener('resize',()=>{cancelGesture();layout()})
+new ResizeObserver(layout).observe(surface)
+v.onresize=layout
+function wheel(value){if(send('wheel',{v:value}))activity()}
+surface.onwheel=e=>{if(control&&ready&&!e.ctrlKey){e.preventDefault();wheel(-Math.sign(e.deltaY))}}
+$('up').onclick=()=>wheel(3)
+$('down').onclick=()=>wheel(-3)
+function textCount(){
+ const len=Array.from($('txt').value).length
+ $('count').textContent=len>100?t('long')+' · '+len:len+' / 100'
+ $('count').classList.toggle('error',len>100)
+ $('send').disabled=!len||len>100
+}
+$('txt').oninput=textCount
+form.onsubmit=e=>{
+ e.preventDefault()
+ const value=$('txt').value
+ if(!value||Array.from(value).length>100)return
+ if(send('text',{v:value})){
+  $('txt').value=''
+  textCount()
+ }
+}
+for(const button of document.querySelectorAll('[data-key]'))button.onclick=()=>send('key',{v:button.dataset.key})
+for(const button of document.querySelectorAll('[data-media]'))button.onclick=()=>send('media',{v:button.dataset.media})
+surface.onkeydown=e=>{
+ if(!control||!ready||e.target!==surface||e.altKey||e.isComposing||e.keyCode===229||e.key==='Tab')return
+ const k=e.key.toLowerCase().replace('arrow','').replace('escape','esc')
+ if(e.ctrlKey||e.metaKey){if(!['a','c','v','z','s','x'].includes(k))return;send('key',{v:k})}
+ else if(e.key.length===1)send('text',{v:e.key})
+ else if(['enter','backspace','esc','up','down','left','right','delete'].includes(k))send('key',{v:k})
+ else return
+ e.preventDefault()
+}
+function translate(){
+ document.documentElement.lang=lang
+ for(const el of document.querySelectorAll('[data-text]'))el.textContent=t(el.dataset.text)
+ for(const el of document.querySelectorAll('[data-placeholder]')){
+  el.placeholder=t(el.dataset.placeholder)
+  el.setAttribute('aria-label',el.placeholder)
+ }
+ for(const el of document.querySelectorAll('[data-label]'))el.setAttribute('aria-label',t(el.dataset.label))
+ for(const el of selectors){
+  el.value=lang
+  el.setAttribute('aria-label',t('language'))
+ }
+ renderState()
+}
+for(const el of selectors){
+ for(const [code,name] of Object.entries(names))el.add(new Option(name,code))
+ el.onchange=()=>{
+  lang=el.value
+  try{localStorage.setItem('DirectLink.language',lang)}catch{}
+  translate()
+ }
+}
+if(online){
+ invite=/^#v1\.([0-9a-f]{32})\.([\w-]{43})$/.exec(location.hash)
+ if(window.top!==window.self||!window.isSecureContext||!crypto.subtle)invite=null
+ document.querySelector('[data-text="lan"]').dataset.text='wan'
+ document.querySelector('[data-text="hint"]').dataset.text='wan_hint'
+ $('device').dataset.text='wan_title'
+ $('pin').hidden=true
+ $('join').hidden=!invite
+ statusKey=invite?'wan_prompt':'wan_invalid'
+}else{
+ $('device').textContent=location.hostname
+ $('pin').value=location.hash.slice(1)
+}
+history.replaceState(null,'',location.pathname)
+translate()
+
+async function exchange(p,signal,details){
+ const path='dl1-'+details[1]+'-'
+ const pipe='https://ppng.io/'+path
+ const utf=new TextEncoder()
+ const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',decode(details[2]),'AES-GCM',false,['encrypt','decrypt'])
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const spec=(kind,nonce)=>({name:'AES-GCM',iv:nonce,additionalData:utf.encode(path+kind)})
+ const sealed=await crypto.subtle.encrypt(spec('offer',iv),key,utf.encode(p.localDescription.sdp))
+ if(sealed.byteLength>49000)throw Error('Offer too large')
+ const body=btoa(String.fromCharCode(...iv,...new Uint8Array(sealed))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const opts={signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'}
+ const [sent,received]=await Promise.all([fetch(pipe+'offer',{...opts,method:'POST',body}),fetch(pipe+'answer',opts)])
+ if(!sent.ok||!received.ok)throw Error('Exchange unavailable')
+ const reader=received.body.getReader()
+ const data=new Uint8Array(65536)
+ let n=0
+ for(;;){
+  const {done,value}=await reader.read()
+  if(done)break
+  if(n+value.length>data.length)throw Error('Answer too large')
+  data.set(value,n);n+=value.length
+ }
+ const raw=decode(new TextDecoder().decode(data.subarray(0,n)))
+ const answer=await crypto.subtle.decrypt(spec('answer',raw.slice(0,12)),key,raw.slice(12))
+ if(pc===p)await p.setRemoteDescription({type:'answer',sdp:new TextDecoder().decode(answer)})
+}
+function send(k,d={}){
+ if(ch?.readyState!=='open'||(controlKeys.has(k)&&(!ready||!control)))return false
+ ch.send(JSON.stringify({k,...d}))
+ return true
+}
+$('pin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)join()}
+function lost(){
+ if(!token||Date.now()>until&&until)return end('ended')
+ if(!until)until=Date.now()+60000
+ const old=pc;pc=ch=null;old?.close();clearInterval(timer);clearTimeout(watch);clearTimeout(retry)
+ stopVideo()
+ $('stage').hidden=true;$('home').hidden=false;$('code').textContent=''
+ message('recovering');$('cancel').hidden=false
+ retry=setTimeout(join,2000)
+}
+function end(reason){
+ if(online){
+  signalRequest?.abort()
+  invite=null
+  reason=['disconnected','left','confirm_timeout'].includes(reason)||ready?'wan_done':'wan_fail'
+ }
+ token='';until=0;clearTimeout(retry)
+ send('bye');clearInterval(timer);clearTimeout(watch)
+ const old=pc;pc=ch=null;old?.close();stopVideo()
+ $('stage').hidden=$('cancel').hidden=form.hidden=true
+ $('home').hidden=false;$('join').hidden=$('pin').hidden=online
+ $('pin').value=$('code').textContent=$('txt').value=''
+ message(reason);renderState()
+ if(document.fullscreenElement)document.exitFullscreen()
+}
+$('end').onclick=$('cancel').onclick=()=>end('disconnected')
+window.addEventListener('pagehide',()=>end('left'))
+async function join(){
+ if(pc)return
+ if(until&&Date.now()>until)return end('retry_timeout')
+ if(online&&!invite)return message('wan_invalid')
+ if(!online&&!/^\d{8}$/.test($('pin').value))return message('digits')
+ if(!window.RTCPeerConnection)return message('unsupported')
+ $('join').hidden=$('pin').hidden=true;$('cancel').hidden=false
+ message('pending')
+ let p
+ try{
+ p=pc=new RTCPeerConnection({iceServers:online?[{urls:'stun:stun.cloudflare.com:3478'}]:[]})
+ p.addTransceiver('video',{direction:'recvonly'})
+ const c=ch=p.createDataChannel('control')
+ watch=setTimeout(()=>token?lost():end('network'),online?55000:token?9000:25000)
+ p.ontrack=e=>{
+  if(pc!==p)return
+  v.srcObject=new MediaStream([e.track])
+  if('jitterBufferTarget' in e.receiver){
+   try{e.receiver.jitterBufferTarget=30}catch{}
+  }
+ }
+ c.onclose=()=>{if(pc===p)lost()}
+ p.onconnectionstatechange=()=>{if(pc===p&&p.connectionState==='failed')lost()}
+ c.onmessage=e=>{
+ if(pc!==p)return
+ const d=JSON.parse(e.data)
+ if(d.code){
+ if(token){send('resume',{token});return}
+ clearTimeout(watch);watch=setTimeout(()=>end('confirm_timeout'),62000)
+ const suffix=document.createElement('span')
+ suffix.textContent=d.code.slice(3)
+ $('code').replaceChildren(d.code.slice(0,3),suffix)
+ message('confirm')
+ }else if(d.mode){
+ enterSession(d)
+ }else if(d.k==='ping'&&(pulse=Date.now()))$('ms').textContent=Date.now()-d.t+' ms'
+ }
+ await p.setLocalDescription(await p.createOffer())
+ if(p.iceGatheringState!=='complete')await new Promise(r=>{p.onicegatheringstatechange=()=>{if(p.iceGatheringState==='complete')r()};setTimeout(r,online?6000:2500)})
+ if(pc!==p)return
+ if(online){
+  signalRequest=new AbortController()
+  await exchange(p,signalRequest.signal,invite)
+  return
+ }
+ const res=await fetch('/offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resume:!!token,pin:$('pin').value,sdp:p.localDescription.sdp})})
+ if(pc!==p)return
+ if(res.status===409&&token)return lost()
+ if(res.status===410)return end('stopped')
+ if(!res.ok)return end(({401:'invalid',409:'busy',429:'limit'})[res.status]||'request_error')
+ await p.setRemoteDescription(await res.json())
+ }catch(e){if(pc===p||!p)token?lost():end('connection_error')}
+}
+$('join').onclick=join
+window.onhashchange=()=>{if(!pc&&location.hash)location.reload()}
+if(!online&&/^\d{8}$/.test($('pin').value))join()
+</script></html>

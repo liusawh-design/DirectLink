@@ -1,5 +1,6 @@
 import asyncio, secrets, json, time, socket, ipaddress
 from i18n import client_page
+from internet import Invitation
 import ifaddr
 from aiohttp import web
 from aiortc import RTCPeerConnection, RTCConfiguration, RTCSessionDescription, VideoStreamTrack
@@ -103,16 +104,16 @@ class Controls:
                     self.kb.tap(v)
 
 class Session:
-    def __init__(self,host,ip):
+    def __init__(self,host,ip,servers=None):
         self.host,self.ip = host,ip
-        self.pc = RTCPeerConnection(RTCConfiguration(iceServers=[]))
+        self.pc = RTCPeerConnection(RTCConfiguration(iceServers=servers or []))
         self.ready = asyncio.Event()
         self.mode = self.channel = self.controls = self.size = None
         self.resumed = False
         self.width = 1280
         self.token = secrets.token_urlsafe(32)
         self.code = '%06d'%secrets.randbelow(1000000)
-        self.deadline = time.monotonic()+25
+        self.deadline = time.monotonic()+(50 if servers else 25)
         @self.pc.on('connectionstatechange')
         def state():
             if self.pc.connectionState in ('failed','closed','disconnected') and host.session is self:
@@ -188,7 +189,7 @@ class Host:
         self.record=record or (lambda ip,mode,resumed:None)
         self.page_seen=False
         self.changed=changed
-        self.runner=self.session=None
+        self.runner=self.session=self.invitation=None
         self.info=''
         self.fixed=self.auto=False
         self.saved=None
@@ -209,8 +210,13 @@ class Host:
             self.saved=(s.ip,s.token,s.mode,time.monotonic()+60)
             self.stop('lost',True)
         else:
-            self.stop()
+            self.stop('wan_failed' if self.invitation and s and not s.mode else None)
     def stop(self,info=None,keep=False):
+        invite,self.invitation=self.invitation,None
+        if invite:
+            invite.cancel()
+            if info is None:
+                info='wan_ended'
         s,self.session=self.session,None
         if s:
             s.mode=None
@@ -239,18 +245,40 @@ class Host:
             raise web.HTTPGone()
         if self.session:
             raise web.HTTPConflict()
-        s=self.session=Session(self,r.remote)
+        try:
+            answer=await self.answer(r.remote,data['sdp'])
+            return web.json_response(dict(sdp=answer,type='answer'))
+        except Exception:
+            raise web.HTTPBadRequest()
+
+    async def answer(self,peer,sdp,servers=None):
+        if self.session or bool(servers)!=bool(self.invitation):
+            raise ValueError('Session unavailable')
+        s=self.session=Session(self,peer,servers)
         self.changed()
         try:
-            await s.pc.setRemoteDescription(RTCSessionDescription(data['sdp'],'offer'))
+            await s.pc.setRemoteDescription(RTCSessionDescription(sdp,'offer'))
             s.pc.addTrack(Desktop(s))
             await s.pc.setLocalDescription(await s.pc.createAnswer())
-            return web.json_response(dict(sdp=s.pc.localDescription.sdp,type='answer'))
-        except Exception:
+            return s.pc.localDescription.sdp
+        except BaseException:
             if self.session is s:
-                self.stop('failed')
-            raise web.HTTPBadRequest()
+                self.stop('wan_failed' if servers else 'failed')
+            raise
+
+    def invite_online(self):
+        if self.runner or self.session or self.invitation:
+            raise RuntimeError('Busy')
+        invite=self.invitation=Invitation()
+        self.fixed=self.auto=False
+        self.saved=None
+        self.info=''
+        invite.task=asyncio.create_task(invite.run(self))
+        self.changed()
+
     async def start(self,ip,port=48620):
+        if self.runner or self.invitation or self.session:
+            raise RuntimeError('Busy')
         async def page(r):
             if not local(r.remote) or r.host!=self.endpoint:
                 raise web.HTTPForbidden()
@@ -274,8 +302,11 @@ class Host:
         self.info=''
         self.changed()
     async def shutdown(self):
+        invite=self.invitation
         runner,self.runner=self.runner,None
         self.stop('')
+        if invite and invite.task:
+            await asyncio.gather(invite.task,return_exceptions=True)
         if runner:
             await runner.cleanup()
     def tick(self):
@@ -286,6 +317,9 @@ class Host:
             self.changed()
         if self.session and now>self.session.deadline:
             self.lost()
+        elif self.invitation:
+            if not self.session and now>=self.invitation.until:
+                self.stop('wan_expired')
         elif not self.session and now>=self.expires:
             self.renew()
             self.changed()

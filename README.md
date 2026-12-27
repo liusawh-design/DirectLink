@@ -2,19 +2,29 @@
 
 [官方网站](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-在同一可信局域网里，用手机或电脑浏览器查看、操作 Windows 电脑。无需注册账号，电脑自己提供配对页面，画面和输入通过 WebRTC 直接传输。
+用手机浏览器操作 Windows 电脑。同一网络扫码直连，不同网络用一次性链接，每次跨网都需电脑端确认。
 
-**v0.4.0 测试版** · 只支持局域网 IPv4，单主屏、单会话。手机作为控制端。暂不提供公网穿透、手机被控、文件传输、声音或无人值守。
+**v0.5.0 测试版** · 局域网使用 IPv4，单主屏、单会话。手机作为控制端。暂不提供手机被控、文件传输、声音或无人值守。
 
-[下载 Windows x64 测试版（未签名）](https://github.com/liusawh-design/DirectLink/releases/download/v0.4.0/DirectLink.exe) · [五语发布说明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.4.0)
+[下载 Windows x64 测试版（未签名）](https://github.com/liusawh-design/DirectLink/releases/download/v0.5.0/DirectLink.exe) · [五语发布说明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.5.0)
 
 <a name="preview"></a>
+
+## 跨网协助 · 测试功能
+
+退出旧版，打开新版「跨网协助」→「创建跨网邀请」。私发完整链接或扫码。对方在系统浏览器点击「请求连接」。核实身份、对照双方 6 位确认码后，在电脑上选择「仅观看」或「允许控制」。断开、拒绝或过期后需要新链接，不提供跨网自动重连。
+
+<img src="screenshots/v05/pc-zh-CN-wan.jpg" width="400" alt="跨网协助 · 测试功能 1"> <img src="screenshots/v05/pc-zh-CN-link.jpg" width="400" alt="跨网协助 · 测试功能 2">
+
+固定邀请码和掉线重连选项仅适用于局域网。跨网使用 5 分钟一次性链接。
+
+跨网依赖 GitHub Pages、ppng.io 和 Cloudflare STUN。对方及服务商可见 IP。链接含密钥，请勿公开。没有内置公共 TURN，不能保证所有网络可用。Windows x64 未签名测试版。 [TURN · WebRTC](INTERNET.md)
 
 ## 界面预览
 
 Windows 端重新排列了网卡、邀请和连接记录。8 位邀请码分成两组四位，6 位确认码分成两组三位。浏览器把权限和断开放在顶部，底部集中放置触控板、键盘与遥控器。
 
-<img src="screenshots/v04/pc-zh-CN-home.jpg" width="400" alt="设备首页"> <img src="screenshots/v04/pc-zh-CN-confirm.jpg" width="400" alt="核对权限">
+<img src="screenshots/v05/pc-zh-CN-home.jpg" width="400" alt="设备首页"> <img src="screenshots/v04/pc-zh-CN-confirm.jpg" width="400" alt="核对权限">
 
 <img src="screenshots/v04/web-zh-CN-pair.jpg" width="156" alt="手机配对"> <img src="screenshots/v04/web-zh-CN-confirm.jpg" width="156" alt="确认码"> <img src="screenshots/v04/web-zh-CN-remote.jpg" width="156" alt="遥控器"> <img src="screenshots/v04/web-zh-CN-keyboard.jpg" width="156" alt="键盘"> <img src="screenshots/v04/web-zh-CN-settings.jpg" width="156" alt="更多设置">
 
@@ -33,7 +43,7 @@ Windows 端重新排列了网卡、邀请和连接记录。8 位邀请码分成�
 
 两端可以使用不同语言，核对同一组 6 位确认码。切换语言不会改变邀请码或已授予的权限。
 
-## 快速开始
+## 局域网连接
 
 可直接运行下载的 DirectLink.exe。也可以从源码启动。
 
@@ -58,7 +68,7 @@ python -m venv .venv
 
 ## 使用边界
 
-配对页面和信令使用 HTTP，不能防范同网段攻击者篡改页面。只在可信专用网络中对自己有权操作的设备使用。请勿将 TCP 48620 映射到公网。允许控制会开放当前桌面的鼠标和键盘，请先关闭敏感内容。项目尚未经过独立安全审计。
+局域网模式的配对页面和信令使用 HTTP，不能防范同网段攻击者篡改页面。只在可信专用网络中对自己有权操作的设备使用。请勿将 TCP 48620 映射到公网。允许控制会开放当前桌面的鼠标和键盘，请先关闭敏感内容。项目尚未经过独立安全审计。
 
 ## 开发与测试
 

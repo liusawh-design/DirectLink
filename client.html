@@ -316,6 +316,8 @@ video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-widt
 </section>
 <script>
 const $=id=>document.getElementById(id),v=document.querySelector('video'),form=document.querySelector('form')
+const online=document.querySelector('meta[name="directlink-internet"]')!==null
+let invite,signalRequest
 let token='',until=0,retry,pulse=0,pc,ch,timer,watch,control=false,mode='',held=false
 const {names,messages}=/*LANGUAGE_DATA*/
 const selectors=document.querySelectorAll('.language')
@@ -333,7 +335,7 @@ const t=key=>messages[lang][key]
 function message(key){
  statusKey=key
  const busy=['pending','recovering'].includes(key)
- const neutral=['prompt','confirm','ended','disconnected','left','stopped'].includes(key)
+ const neutral=['wan_prompt','wan_done','prompt','confirm','ended','disconnected','left','stopped'].includes(key)
  $('home').dataset.tone=busy?'busy':neutral?'normal':'error'
  $('pin').setAttribute('aria-invalid',String(['digits','invalid'].includes(key)))
  $('msg').textContent=t(key)
@@ -718,10 +720,49 @@ for(const el of selectors){
   translate()
  }
 }
+if(online){
+ invite=/^#v1\.([0-9a-f]{32})\.([\w-]{43})$/.exec(location.hash)
+ if(window.top!==window.self||!window.isSecureContext||!crypto.subtle)invite=null
+ document.querySelector('[data-text="lan"]').dataset.text='wan'
+ document.querySelector('[data-text="hint"]').dataset.text='wan_hint'
+ $('device').dataset.text='wan_title'
+ $('pin').hidden=true
+ $('join').hidden=!invite
+ statusKey=invite?'wan_prompt':'wan_invalid'
+}else{
+ $('device').textContent=location.hostname
+ $('pin').value=location.hash.slice(1)
+}
+history.replaceState(null,'',location.pathname)
 translate()
-$('device').textContent=location.hostname
-$('pin').value=location.hash.slice(1)
-history.replaceState(null,'','/')
+
+async function exchange(p,signal,details){
+ const path='dl1-'+details[1]+'-'
+ const pipe='https://ppng.io/'+path
+ const utf=new TextEncoder()
+ const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',decode(details[2]),'AES-GCM',false,['encrypt','decrypt'])
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const spec=(kind,nonce)=>({name:'AES-GCM',iv:nonce,additionalData:utf.encode(path+kind)})
+ const sealed=await crypto.subtle.encrypt(spec('offer',iv),key,utf.encode(p.localDescription.sdp))
+ if(sealed.byteLength>49000)throw Error('Offer too large')
+ const body=btoa(String.fromCharCode(...iv,...new Uint8Array(sealed))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const opts={signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'}
+ const [sent,received]=await Promise.all([fetch(pipe+'offer',{...opts,method:'POST',body}),fetch(pipe+'answer',opts)])
+ if(!sent.ok||!received.ok)throw Error('Exchange unavailable')
+ const reader=received.body.getReader()
+ const data=new Uint8Array(65536)
+ let n=0
+ for(;;){
+  const {done,value}=await reader.read()
+  if(done)break
+  if(n+value.length>data.length)throw Error('Answer too large')
+  data.set(value,n);n+=value.length
+ }
+ const raw=decode(new TextDecoder().decode(data.subarray(0,n)))
+ const answer=await crypto.subtle.decrypt(spec('answer',raw.slice(0,12)),key,raw.slice(12))
+ if(pc===p)await p.setRemoteDescription({type:'answer',sdp:new TextDecoder().decode(answer)})
+}
 function send(k,d={}){
  if(ch?.readyState!=='open'||(controlKeys.has(k)&&(!ready||!control)))return false
  ch.send(JSON.stringify({k,...d}))
@@ -738,11 +779,16 @@ function lost(){
  retry=setTimeout(join,2000)
 }
 function end(reason){
+ if(online){
+  signalRequest?.abort()
+  invite=null
+  reason=['disconnected','left','confirm_timeout'].includes(reason)||ready?'wan_done':'wan_fail'
+ }
  token='';until=0;clearTimeout(retry)
  send('bye');clearInterval(timer);clearTimeout(watch)
  const old=pc;pc=ch=null;old?.close();stopVideo()
  $('stage').hidden=$('cancel').hidden=form.hidden=true
- $('home').hidden=$('join').hidden=$('pin').hidden=false
+ $('home').hidden=false;$('join').hidden=$('pin').hidden=online
  $('pin').value=$('code').textContent=$('txt').value=''
  message(reason);renderState()
  if(document.fullscreenElement)document.exitFullscreen()
@@ -752,16 +798,17 @@ window.addEventListener('pagehide',()=>end('left'))
 async function join(){
  if(pc)return
  if(until&&Date.now()>until)return end('retry_timeout')
- if(!/^\d{8}$/.test($('pin').value))return message('digits')
+ if(online&&!invite)return message('wan_invalid')
+ if(!online&&!/^\d{8}$/.test($('pin').value))return message('digits')
  if(!window.RTCPeerConnection)return message('unsupported')
  $('join').hidden=$('pin').hidden=true;$('cancel').hidden=false
  message('pending')
  let p
  try{
- p=pc=new RTCPeerConnection({iceServers:[]})
+ p=pc=new RTCPeerConnection({iceServers:online?[{urls:'stun:stun.cloudflare.com:3478'}]:[]})
  p.addTransceiver('video',{direction:'recvonly'})
  const c=ch=p.createDataChannel('control')
- watch=setTimeout(()=>token?lost():end('network'),token?9000:25000)
+ watch=setTimeout(()=>token?lost():end('network'),online?55000:token?9000:25000)
  p.ontrack=e=>{
   if(pc!==p)return
   v.srcObject=new MediaStream([e.track])
@@ -786,17 +833,22 @@ async function join(){
  }else if(d.k==='ping'&&(pulse=Date.now()))$('ms').textContent=Date.now()-d.t+' ms'
  }
  await p.setLocalDescription(await p.createOffer())
- if(p.iceGatheringState!=='complete')await new Promise(r=>{p.onicegatheringstatechange=()=>{if(p.iceGatheringState==='complete')r()};setTimeout(r,2500)})
+ if(p.iceGatheringState!=='complete')await new Promise(r=>{p.onicegatheringstatechange=()=>{if(p.iceGatheringState==='complete')r()};setTimeout(r,online?6000:2500)})
  if(pc!==p)return
+ if(online){
+  signalRequest=new AbortController()
+  await exchange(p,signalRequest.signal,invite)
+  return
+ }
  const res=await fetch('/offer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resume:!!token,pin:$('pin').value,sdp:p.localDescription.sdp})})
  if(pc!==p)return
  if(res.status===409&&token)return lost()
  if(res.status===410)return end('stopped')
  if(!res.ok)return end(({401:'invalid',409:'busy',429:'limit'})[res.status]||'request_error')
  await p.setRemoteDescription(await res.json())
- }catch(e){if(pc===p)token?lost():end('connection_error')}
+ }catch(e){if(pc===p||!p)token?lost():end('connection_error')}
 }
 $('join').onclick=join
 window.onhashchange=()=>{if(!pc&&location.hash)location.reload()}
-if(/^\d{8}$/.test($('pin').value))join()
+if(!online&&/^\d{8}$/.test($('pin').value))join()
 </script></html>
