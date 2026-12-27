@@ -1,18 +1,24 @@
-# DirectLink · v0.5.0
+# DirectLink · v0.6.0
 
 [官方網站](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 用手機瀏覽器操作 Windows 電腦。同一網路掃碼直連，不同網路使用一次性連結，每次跨網都須電腦端確認。
 
-[下載 Windows x64 測試版（未簽署）](https://github.com/liusawh-design/DirectLink/releases/download/v0.5.0/DirectLink.exe) · [版本說明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.5.0)
+[下載 Windows x64 測試版（未簽署）](https://github.com/liusawh-design/DirectLink/releases/download/v0.6.0/DirectLink.exe) · [版本說明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.6.0)
 
 <a name="preview"></a>
+
+### Tailscale · v0.6.0
+
+跨網直連失敗時，可先讓兩端加入同一個可信任的 Tailscale 私網。選擇「跨網協助」→「Tailscale 備用」，私下傳送連結，在電腦核對 6 位確認碼後授權。這條路徑不依賴 GitHub Pages、ppng.io 或公用 STUN，用完請關閉邀請。
+
+新增信令、公網位址與 TURN 中繼錯誤提示。備用模式需另裝並登入 Tailscale，未內建公共 TURN。不保證所有網路皆可連線。Windows x64 未簽署測試版。 [Tailscale](https://tailscale.com/download) · [WebRTC](INTERNET.md)
 
 ## 跨網協助 · 測試功能
 
 結束舊版，開啟新版「跨網協助」→「建立跨網邀請」。私下傳送完整連結或掃碼。對方用系統瀏覽器要求連線。核對身分與雙方 6 位確認碼，再由電腦端選擇僅觀看或允許控制。中斷、拒絕或過期後需新連結，跨網不自動重連。
 
-<img src="screenshots/v05/pc-zh-TW-wan.jpg" width="400" alt="跨網協助 · 測試功能 1"> <img src="screenshots/v05/pc-zh-TW-link.jpg" width="400" alt="跨網協助 · 測試功能 2">
+<img src="screenshots/v06/pc-zh-TW-wan.jpg" width="400" alt="跨網協助 · 測試功能 1"> <img src="screenshots/v06/pc-zh-TW-link.jpg" width="400" alt="跨網協助 · 測試功能 2">
 
 固定碼和自動重連只適用於區域網路。跨網連結 5 分鐘內有效。
 
@@ -22,7 +28,7 @@
 
 Windows 版重新排列了網路介面、邀請和連線記錄。8 位邀請碼每 4 位一組，6 位確認碼每 3 位一組。瀏覽器頂端顯示權限與中斷按鈕，底部集中放置觸控板、鍵盤與遙控器。
 
-<img src="screenshots/v05/pc-zh-TW-home.jpg" width="400" alt="裝置首頁"> <img src="screenshots/v04/pc-zh-TW-confirm.jpg" width="400" alt="確認權限">
+<img src="screenshots/v06/pc-zh-TW-home.jpg" width="400" alt="裝置首頁"> <img src="screenshots/v04/pc-zh-TW-confirm.jpg" width="400" alt="確認權限">
 
 <img src="screenshots/v04/web-zh-TW-pair.jpg" width="156" alt="手機配對"> <img src="screenshots/v04/web-zh-TW-confirm.jpg" width="156" alt="確認碼"> <img src="screenshots/v04/web-zh-TW-remote.jpg" width="156" alt="遙控器"> <img src="screenshots/v04/web-zh-TW-keyboard.jpg" width="156" alt="鍵盤"> <img src="screenshots/v04/web-zh-TW-settings.jpg" width="156" alt="更多設定">
 

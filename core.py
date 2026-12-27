@@ -11,6 +11,26 @@ def local(ip):
     return any(ipaddress.ip_address(ip) in ipaddress.ip_network(n) for n in
                ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16','127.0.0.0/8'))
 
+def tail_ip(ip):
+    try:
+        return ipaddress.IPv4Address(ip) in ipaddress.IPv4Network('100.64.0.0/10')
+    except ValueError:
+        return False
+
+
+def tail_addresses():
+    """Never treat a carrier's shared address range as a normal LAN."""
+    result=[]
+    names={'tailscale','tailscale tunnel','tailscale0'}
+    for adapter in ifaddr.get_adapters():
+        for entry in adapter.ips:
+            labels=(adapter.nice_name,getattr(entry,'nice_name',''))
+            if (entry.is_IPv4 and tail_ip(entry.ip) and
+                    any((label or '').strip().casefold() in names for label in labels)):
+                result.append(entry.ip)
+    return sorted(set(result))
+
+
 def adapters():
     """Prefer physical LAN adapters, retaining manual choice for VPN/tunnel users."""
     ranked=[]
@@ -187,6 +207,8 @@ class Session:
 class Host:
     def __init__(self,changed,record=None):
         self.record=record or (lambda ip,mode,resumed:None)
+        self.tail=None
+        self.starting=False
         self.page_seen=False
         self.changed=changed
         self.runner=self.session=self.invitation=None
@@ -210,7 +232,7 @@ class Host:
             self.saved=(s.ip,s.token,s.mode,time.monotonic()+60)
             self.stop('lost',True)
         else:
-            self.stop('wan_failed' if self.invitation and s and not s.mode else None)
+            self.stop(getattr(self.invitation,'failure','wan_failed') if self.invitation and s and not s.mode else None)
     def stop(self,info=None,keep=False):
         invite,self.invitation=self.invitation,None
         if invite:
@@ -230,8 +252,13 @@ class Host:
             self.renew()
         self.info=info if info is not None else ('kept' if self.fixed else 'rotated')
         self.changed()
+    def allowed_peer(self,remote):
+        if self.tail:
+            return tail_ip(remote) and self.tail in tail_addresses()
+        return bool(remote) and local(remote)
+
     async def offer(self,r):
-        if not local(r.remote) or r.host!=self.endpoint or r.headers.get('Origin')!='http://'+self.endpoint or r.content_type!='application/json':
+        if not self.allowed_peer(r.remote) or r.host!=self.endpoint or r.headers.get('Origin')!='http://'+self.endpoint or r.content_type!='application/json':
             raise web.HTTPForbidden()
         data=await r.json()
         now=time.monotonic()
@@ -267,7 +294,7 @@ class Host:
             raise
 
     def invite_online(self):
-        if self.runner or self.session or self.invitation:
+        if self.starting or self.runner or self.session or self.invitation:
             raise RuntimeError('Busy')
         invite=self.invitation=Invitation()
         self.fixed=self.auto=False
@@ -276,14 +303,27 @@ class Host:
         invite.task=asyncio.create_task(invite.run(self))
         self.changed()
 
-    async def start(self,ip,port=48620):
-        if self.runner or self.invitation or self.session:
+    async def start(self,ip,port=48620,*,tail=False):
+        if self.starting or self.runner or self.invitation or self.session:
             raise RuntimeError('Busy')
+        if tail:
+            if ip not in tail_addresses():
+                raise OSError('Tailscale adapter unavailable')
+            self.auto=self.fixed=False
+        elif not local(ip):
+            raise OSError('Private LAN address required')
+        self.starting=True
+        try:
+            await self._listen(ip,port,tail)
+        finally:
+            self.starting=False
+
+    async def _listen(self,ip,port,tail):
         async def page(r):
-            if not local(r.remote) or r.host!=self.endpoint:
+            if not self.allowed_peer(r.remote) or r.host!=self.endpoint:
                 raise web.HTTPForbidden()
             self.page_seen=True
-            return web.Response(text=client_page(),
+            return web.Response(text=client_page(tail=tail),
                 content_type='text/html',headers={'Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
         app=web.Application(client_max_size=65536)
         app.router.add_get('/',page)
@@ -295,6 +335,7 @@ class Host:
         except OSError:
             await runner.cleanup()
             raise
+        self.tail=ip if tail else None
         self.endpoint=f'{ip}:{port}'
         self.runner=runner
         self.page_seen=False
@@ -303,6 +344,7 @@ class Host:
         self.changed()
     async def shutdown(self):
         invite=self.invitation
+        self.tail=None
         runner,self.runner=self.runner,None
         self.stop('')
         if invite and invite.task:

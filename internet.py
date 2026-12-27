@@ -46,6 +46,7 @@ class Invitation:
         self._key = AESGCM.generate_key(bit_length=256)
         self.until = time.monotonic() + 300
         self.task = None
+        self.failure = 'wan_signal'
 
     @property
     def link(self):
@@ -97,17 +98,27 @@ class Invitation:
                 if host.invitation is not self or time.monotonic() >= self.until:
                     raise TimeoutError
                 async with asyncio.timeout(30):
+                    self.failure = 'wan_failed'
                     answer = await host.answer('Internet', sdp, self.servers)
                     if host.invitation is not self:
                         return
+                    has_relay = ' typ relay' in answer
+                    has_host_route = ' typ srflx' in answer or has_relay
+                    no_route = not has_host_route and ' typ srflx' not in sdp and ' typ relay' not in sdp
+                    if len(self.servers)>1 and not has_relay:
+                        route_error = 'wan_turn'
+                    else:
+                        route_error = 'wan_route' if no_route else 'wan_failed'
+                    self.failure = 'wan_signal'
                     packet = self.seal('answer', answer)
                     async with http.post(PIPE + self.path('answer'), data=packet,
                                          allow_redirects=False) as res:
                         if res.status != 200:
                             raise ValueError('Answer not delivered')
+                        self.failure = route_error
                         async for _ in res.content.iter_chunked(1024):
                             pass
         except Exception:
             # Never log a signaling URL, SDP, key or TURN credentials.
             if host.invitation is self and not (host.session and host.session.channel):
-                host.stop('wan_expired' if time.monotonic() >= self.until else 'wan_failed')
+                host.stop('wan_expired' if time.monotonic() >= self.until else self.failure)

@@ -56,8 +56,11 @@ def save_language(code):
             pass  # Language switching works even on a read-only profile.
 
 
-def client_page():
+def client_page(*,tail=False):
     data = {'names': LANGUAGES, 'messages': {k: v['web'] for k, v in CATALOGS.items()}}
+    if tail:
+        data['messages'] = {k: dict(v, lan='DirectLink / Tailscale', hint=v['tail_hint'])
+                            for k, v in data['messages'].items()}
     payload = json.dumps(data, ensure_ascii=False).replace('<', r'\u003c')
     template = Path(__file__).with_name('client.html').read_text('utf-8')
     return template.replace('/*LANGUAGE_DATA*/', payload)

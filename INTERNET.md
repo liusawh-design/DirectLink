@@ -1,5 +1,15 @@
 # DirectLink · 跨网协助 / Internet access
 
+## Tailscale 备用连接 / Private fallback
+
+在两端[安装并登录 Tailscale](https://tailscale.com/download)，只在同一个可信私网内使用。电脑打开「跨网协助」→「Tailscale 备用」，私发链接或让对方扫码。此模式通过私网 IP 提供 HTTP 配对页面，继续使用 WebRTC 传输画面和操作。双方核对 6 位确认码，电脑端手动授权。每 5 分钟更新等待中的邀请码，断开后轮换，关闭邀请后停止监听。固定码与自动恢复不适用于此模式。
+
+此功能不会安装 Tailscale、添加设备、修改系统路由或防火墙。只有匹配 Tailscale 网卡且地址位于 100.64.0.0/10 的设备才会显示可用邀请。普通运营商共享地址不会被当作局域网。若无法连接，请检查两端在线状态、私网访问策略和浏览器的 WebRTC 支持。请勿为了连接而公开端口或把不信任的设备加入私网。
+
+This optional path requires a separate Tailscale account and app on both endpoints. The host serves HTTP pairing on the detected Tailscale IPv4 address only. DirectLink uses no external signaling or public STUN on this path. [Tailscale may relay private traffic](https://tailscale.com/docs/reference/connection-types) when the underlying direct route is unavailable. Network policy and WebRTC support still apply. Tailscale is independent of this project. No public TURN bandwidth or availability guarantee is included.
+
+Verification used a simulated adapter, loopback pairing, synthetic video, mock input and a separate local TURN fixture. A real two-device Tailscale session over different providers has not been verified.
+
 ## 手机和电脑不在同一网络
 
 电脑保持开机，由可信的人在电脑旁确认。先关闭已有局域网邀请，在左栏选择「跨网协助」→「创建跨网邀请」。用手机扫码或通过可信渠道私发完整链接。手机使用系统浏览器打开，点击「请求连接」。核实身份和双方屏幕上的 6 位数字后，再选择「仅观看」或「允许控制」。号码不一致或来源不明时拒绝。
@@ -37,6 +47,7 @@ Use Python 3.12, the pinned dependencies, Edge and Playwright. Run these from th
 python build_client.py
 python -m unittest -v
 python check_desktop.py
+python check_tailnet.py
 python check_browser.py
 python check_internet.py
 # Optional, with external services

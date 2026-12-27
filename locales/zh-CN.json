@@ -108,7 +108,14 @@
     "wan_failed": "跨网连接未成功。请检查网络和 ppng.io 是否可用，必要时配置 TURN，再创建新邀请。",
     "wan_expired": "跨网邀请已过期，请重新创建。",
     "wan_ended": "已结束，原链接失效。",
-    "wan_linking": "正在建立跨网连接…"
+    "wan_linking": "正在建立跨网连接…",
+    "tail_start": "Tailscale 备用",
+    "tail_note": "直连失败时，两端可先加入同一 Tailscale 私网，再用备用入口邀请。",
+    "tail_missing": "未找到唯一可用的 Tailscale IPv4 地址。请在两端安装并登录 Tailscale，加入同一个可信私网，再点此按钮。现在打开官方下载页？",
+    "tail_help": "请保持两端的 Tailscale 在线，并确认私网允许设备互访。配对使用私网 HTTP，用完请关闭邀请。",
+    "wan_route": "双方都没有可用的公网或中继地址。检查 STUN 服务和网络，或使用 Tailscale 备用连接。",
+    "wan_signal": "邀请服务未完成连接信息交换。请检查能否访问 ppng.io，或使用 Tailscale 备用连接。",
+    "wan_turn": "已配置 TURN，但没有获得中继地址。请检查服务、凭据和有效期，或使用 Tailscale。"
   },
   "web": {
     "web_title": "DirectLink · 远程协助",
@@ -187,6 +194,7 @@
     "wan_hint": "使用 ppng.io 交换加密连接信息及 Cloudflare STUN。对方和服务商可见 IP。每次需电脑端授权。",
     "wan_invalid": "请在系统浏览器中打开电脑发来的完整新链接。",
     "wan_fail": "连接失败或链接已失效。请检查网络，向对方索取新链接。受限网络可能需要 TURN。",
-    "wan_done": "会话已结束。再次连接需要新的邀请链接。"
+    "wan_done": "会话已结束。再次连接需要新的邀请链接。",
+    "tail_hint": "保持 Tailscale 在线。仅向可信设备请求连接，在电脑端确认后才共享屏幕。"
   }
 }

@@ -1,18 +1,24 @@
-# DirectLink · v0.5.0
+# DirectLink · v0.6.0
 
 [Website](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 Control Windows from a browser. Scan on a trusted LAN or share a one-time link across networks. Approve each internet session on the PC.
 
-[Download for Windows x64 (unsigned beta)](https://github.com/liusawh-design/DirectLink/releases/download/v0.5.0/DirectLink.exe) · [Release notes](https://github.com/liusawh-design/DirectLink/releases/tag/v0.5.0)
+[Download for Windows x64 (unsigned beta)](https://github.com/liusawh-design/DirectLink/releases/download/v0.6.0/DirectLink.exe) · [Release notes](https://github.com/liusawh-design/DirectLink/releases/tag/v0.6.0)
 
 <a name="preview"></a>
+
+### Tailscale · v0.6.0
+
+If direct access fails, join the same trusted Tailscale network on both devices. Choose Internet → Use Tailscale, privately share the link and verify the six digits before approving on the PC. This path does not require GitHub Pages, ppng.io or public STUN. Stop inviting when done.
+
+New signaling, public candidate and TURN diagnostics. The fallback needs a separate Tailscale installation and sign-in. No public TURN relay is bundled. Connectivity varies. Unsigned Windows x64 beta. [Tailscale](https://tailscale.com/download) · [WebRTC](INTERNET.md)
 
 ## Internet access · beta
 
 Quit the old app. Choose Internet → Create invitation on the PC. Send the entire link privately or scan the QR code. Request access in a system browser. Verify identity and compare all six digits before selecting View only or Allow control. Rejection, expiry or disconnect requires a fresh link. No internet auto-reconnect.
 
-<img src="screenshots/v05/pc-en-wan.jpg" width="400" alt="Internet access · beta 1"> <img src="screenshots/v05/pc-en-link.jpg" width="400" alt="Internet access · beta 2">
+<img src="screenshots/v06/pc-en-wan.jpg" width="400" alt="Internet access · beta 1"> <img src="screenshots/v06/pc-en-link.jpg" width="400" alt="Internet access · beta 2">
 
 Reusable codes and automatic recovery apply only to LAN sessions. Internet links expire in five minutes.
 
@@ -22,7 +28,7 @@ Requires GitHub Pages, ppng.io and Cloudflare STUN. The peer and providers can s
 
 The Windows app separates network selection, invitations and history. Read the invitation code in two groups of four and compare the confirmation code in two groups of three. In the browser, permissions and Disconnect stay at the top, with trackpad, keyboard and remote controls at the bottom.
 
-<img src="screenshots/v05/pc-en-home.jpg" width="400" alt="This device"> <img src="screenshots/v04/pc-en-confirm.jpg" width="400" alt="Approval">
+<img src="screenshots/v06/pc-en-home.jpg" width="400" alt="This device"> <img src="screenshots/v04/pc-en-confirm.jpg" width="400" alt="Approval">
 
 <img src="screenshots/v04/web-en-pair.jpg" width="156" alt="Pairing"> <img src="screenshots/v04/web-en-confirm.jpg" width="156" alt="Confirmation"> <img src="screenshots/v04/web-en-remote.jpg" width="156" alt="Remote"> <img src="screenshots/v04/web-en-keyboard.jpg" width="156" alt="Keyboard"> <img src="screenshots/v04/web-en-settings.jpg" width="156" alt="More">
 

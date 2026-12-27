@@ -43,7 +43,7 @@ async def check():
                 app.select_language(None)
                 assert app.lang == code
                 app.addr.set(ip)
-                for index in (1, 2, 0):
+                for index in (1, 2, 3, 0):
                     list(buttons(app.menu))[index].invoke()
                     assert app.tab == index
                     verify(index)
@@ -69,7 +69,12 @@ async def check():
                     host.session.controls = mode == 'control'
                     verify(mode)
                     assert all(b['state'] == 'disabled' for b in list(buttons(app.menu))[1:])
-                host.session = host.runner = None
+                host.session = None
+                host.tail = '100.70.1.2'
+                host.endpoint = host.tail + ':48620'
+                verify('tail')
+                host.tail = host.runner = None
+                app.switch(0)
                 app.record(ip, 'view', True)
                 verify('home')
             assert not errors, errors

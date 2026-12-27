@@ -4,17 +4,23 @@
 
 用手机浏览器操作 Windows 电脑。同一网络扫码直连，不同网络用一次性链接，每次跨网都需电脑端确认。
 
-**v0.5.0 测试版** · 局域网使用 IPv4，单主屏、单会话。手机作为控制端。暂不提供手机被控、文件传输、声音或无人值守。
+**v0.6.0 测试版** · 局域网使用 IPv4，单主屏、单会话。手机作为控制端。暂不提供手机被控、文件传输、声音或无人值守。
 
-[下载 Windows x64 测试版（未签名）](https://github.com/liusawh-design/DirectLink/releases/download/v0.5.0/DirectLink.exe) · [五语发布说明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.5.0)
+[下载 Windows x64 测试版（未签名）](https://github.com/liusawh-design/DirectLink/releases/download/v0.6.0/DirectLink.exe) · [五语发布说明](https://github.com/liusawh-design/DirectLink/releases/tag/v0.6.0)
 
 <a name="preview"></a>
+
+### Tailscale · v0.6.0
+
+跨网直连失败时，可让两端先加入同一可信 Tailscale 私网。在电脑选择「跨网协助」→「Tailscale 备用」，将链接私发给对方，在电脑核对 6 位确认码后授权。此路径独立于 GitHub Pages、ppng.io 和公网 STUN，用完请关闭邀请。
+
+新增信令、公网地址与 TURN 中继失败提示。备用模式需另装并登录 Tailscale，未内置公共 TURN。不保证所有网络连通。Windows x64 未签名测试版。 [Tailscale](https://tailscale.com/download) · [WebRTC](INTERNET.md)
 
 ## 跨网协助 · 测试功能
 
 退出旧版，打开新版「跨网协助」→「创建跨网邀请」。私发完整链接或扫码。对方在系统浏览器点击「请求连接」。核实身份、对照双方 6 位确认码后，在电脑上选择「仅观看」或「允许控制」。断开、拒绝或过期后需要新链接，不提供跨网自动重连。
 
-<img src="screenshots/v05/pc-zh-CN-wan.jpg" width="400" alt="跨网协助 · 测试功能 1"> <img src="screenshots/v05/pc-zh-CN-link.jpg" width="400" alt="跨网协助 · 测试功能 2">
+<img src="screenshots/v06/pc-zh-CN-wan.jpg" width="400" alt="跨网协助 · 测试功能 1"> <img src="screenshots/v06/pc-zh-CN-link.jpg" width="400" alt="跨网协助 · 测试功能 2">
 
 固定邀请码和掉线重连选项仅适用于局域网。跨网使用 5 分钟一次性链接。
 
@@ -24,7 +30,7 @@
 
 Windows 端重新排列了网卡、邀请和连接记录。8 位邀请码分成两组四位，6 位确认码分成两组三位。浏览器把权限和断开放在顶部，底部集中放置触控板、键盘与遥控器。
 
-<img src="screenshots/v05/pc-zh-CN-home.jpg" width="400" alt="设备首页"> <img src="screenshots/v04/pc-zh-CN-confirm.jpg" width="400" alt="核对权限">
+<img src="screenshots/v06/pc-zh-CN-home.jpg" width="400" alt="设备首页"> <img src="screenshots/v04/pc-zh-CN-confirm.jpg" width="400" alt="核对权限">
 
 <img src="screenshots/v04/web-zh-CN-pair.jpg" width="156" alt="手机配对"> <img src="screenshots/v04/web-zh-CN-confirm.jpg" width="156" alt="确认码"> <img src="screenshots/v04/web-zh-CN-remote.jpg" width="156" alt="遥控器"> <img src="screenshots/v04/web-zh-CN-keyboard.jpg" width="156" alt="键盘"> <img src="screenshots/v04/web-zh-CN-settings.jpg" width="156" alt="更多设置">
 

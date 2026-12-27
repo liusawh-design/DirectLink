@@ -1,18 +1,24 @@
-# DirectLink · v0.5.0
+# DirectLink · v0.6.0
 
 [公式サイト](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 スマホのブラウザーから Windows を操作。LAN 内では QR、別の回線では一度限りのリンクを使い、毎回 PC で許可します。
 
-[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.5.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.5.0)
+[Windows x64 版をダウンロード（未署名のベータ版）](https://github.com/liusawh-design/DirectLink/releases/download/v0.6.0/DirectLink.exe) · [リリースノート](https://github.com/liusawh-design/DirectLink/releases/tag/v0.6.0)
 
 <a name="preview"></a>
+
+### Tailscale · v0.6.0
+
+直接接続できない場合は、両端で同じ信頼できる Tailscale ネットワークに参加します。「ネット経由」→「Tailscale で接続」を選び、リンクを個別に送り、6 桁の番号を確認して PC で許可します。GitHub Pages、ppng.io、外部 STUN に依存しません。使用後は招待を終了してください。
+
+接続情報の交換、外部アドレス、TURN のエラー表示を追加。予備経路には Tailscale のインストールとログインが必要です。公共 TURN は付属しません。すべてのネットワークでの接続は保証できません。Windows x64 署名なしベータ版。 [Tailscale](https://tailscale.com/download) · [WebRTC](INTERNET.md)
 
 ## ネット経由の接続 · ベータ
 
 旧版を終了し、「ネット経由」→「招待を作成」を選びます。リンク全体を個別に送るか QR を読み取り、標準ブラウザーで接続を依頼してください。相手と 6 桁の番号を確認し、PC で閲覧または操作を許可します。拒否、期限切れ、切断後は再招待が必要です。自動再接続はありません。
 
-<img src="screenshots/v05/pc-ja-wan.jpg" width="400" alt="ネット経由の接続 · ベータ 1"> <img src="screenshots/v05/pc-ja-link.jpg" width="400" alt="ネット経由の接続 · ベータ 2">
+<img src="screenshots/v06/pc-ja-wan.jpg" width="400" alt="ネット経由の接続 · ベータ 1"> <img src="screenshots/v06/pc-ja-link.jpg" width="400" alt="ネット経由の接続 · ベータ 2">
 
 固定コードと自動再接続は LAN 専用です。ネット経由のリンクは 5 分間有効です。
 
@@ -22,7 +28,7 @@ GitHub Pages、ppng.io、Cloudflare STUN を使用し、相手とサービスに
 
 Windows 版でネットワーク選択、招待、接続履歴の配置を見直しました。招待コードは 4 桁ずつ、確認コードは 3 桁ずつ表示します。ブラウザー上部に権限と切断ボタン、下部にトラックパッド、キーボード、リモコンをまとめました。
 
-<img src="screenshots/v05/pc-ja-home.jpg" width="400" alt="このデバイス"> <img src="screenshots/v04/pc-ja-confirm.jpg" width="400" alt="権限の確認">
+<img src="screenshots/v06/pc-ja-home.jpg" width="400" alt="このデバイス"> <img src="screenshots/v04/pc-ja-confirm.jpg" width="400" alt="権限の確認">
 
 <img src="screenshots/v04/web-ja-pair.jpg" width="156" alt="ペアリング"> <img src="screenshots/v04/web-ja-confirm.jpg" width="156" alt="確認コード"> <img src="screenshots/v04/web-ja-remote.jpg" width="156" alt="リモコン"> <img src="screenshots/v04/web-ja-keyboard.jpg" width="156" alt="キーボード"> <img src="screenshots/v04/web-ja-settings.jpg" width="156" alt="設定">
 

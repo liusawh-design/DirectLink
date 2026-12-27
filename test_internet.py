@@ -91,6 +91,6 @@ class InternetTests(unittest.IsolatedAsyncioTestCase):
         with patch('internet.Invitation.receive', side_effect=TimeoutError):
             self.host.invite_online()
             await self.host.invitation.task
-        self.assertEqual(self.host.info, 'wan_failed')
+        self.assertEqual(self.host.info, 'wan_signal')
         self.assertIsNone(self.host.session)
         self.assertIsNone(self.host.invitation)

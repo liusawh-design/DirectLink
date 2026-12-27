@@ -108,7 +108,14 @@
     "wan_failed": "Connection failed. Check internet and ppng.io access, configure TURN if needed, then create a new link.",
     "wan_expired": "Invitation expired. Create a new link.",
     "wan_ended": "Closed. This link is no longer valid.",
-    "wan_linking": "Connecting over the internet…"
+    "wan_linking": "Connecting over the internet…",
+    "tail_start": "Use Tailscale",
+    "tail_note": "If direct access fails, join the same Tailscale network on both devices and use the Tailscale option.",
+    "tail_missing": "No unique Tailscale IPv4 address found. Install Tailscale and join the same trusted tailnet on both devices, then try again. Open the official download page?",
+    "tail_help": "Keep both devices online in the same trusted tailnet. Check access rules. Pairing uses HTTP inside the tailnet. Stop inviting when done.",
+    "wan_route": "No public or relay candidates from either device. Check STUN connectivity or try Tailscale.",
+    "wan_signal": "Signaling failed. Check access to ppng.io or use Tailscale.",
+    "wan_turn": "No relay address from configured TURN. Check the service and credential expiry, or try Tailscale."
   },
   "web": {
     "web_title": "DirectLink · Remote help",
@@ -187,6 +194,7 @@
     "wan_hint": "Uses ppng.io for encrypted signaling and Cloudflare STUN. The peer and providers see IP addresses. PC approval required.",
     "wan_invalid": "Open a complete, fresh invite link in your system browser.",
     "wan_fail": "Connection failed or link expired. Check your network and request a new link. TURN may be required.",
-    "wan_done": "Session closed. Ask for a new link to reconnect."
+    "wan_done": "Session closed. Ask for a new link to reconnect.",
+    "tail_hint": "Keep Tailscale connected. Only pair with a trusted PC. Sharing starts after approval on that PC."
   }
 }

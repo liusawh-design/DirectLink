@@ -1,18 +1,24 @@
-# DirectLink · v0.5.0
+# DirectLink · v0.6.0
 
 [공식 웹사이트](https://liusawh-design.github.io/DirectLink/) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 휴대폰 브라우저에서 Windows를 제어하세요. 같은 LAN에서는 QR 코드로, 다른 네트워크에서는 일회용 링크로 연결하고 매번 PC에서 승인합니다.
 
-[Windows x64 다운로드 (서명되지 않은 베타 버전)](https://github.com/liusawh-design/DirectLink/releases/download/v0.5.0/DirectLink.exe) · [릴리스 노트](https://github.com/liusawh-design/DirectLink/releases/tag/v0.5.0)
+[Windows x64 다운로드 (서명되지 않은 베타 버전)](https://github.com/liusawh-design/DirectLink/releases/download/v0.6.0/DirectLink.exe) · [릴리스 노트](https://github.com/liusawh-design/DirectLink/releases/tag/v0.6.0)
 
 <a name="preview"></a>
+
+### Tailscale · v0.6.0
+
+직접 연결이 안 되면 두 기기를 신뢰하는 동일한 Tailscale 네트워크에 연결하세요. ‘인터넷 지원’ → ‘Tailscale 연결’을 선택하고 링크를 비공개로 보낸 뒤 6자리 코드를 확인하여 PC에서 승인하세요. 이 방식은 GitHub Pages, ppng.io 또는 공용 STUN에 의존하지 않습니다. 사용 후 초대를 종료하세요.
+
+시그널링, 공인 주소, TURN 진단 안내를 추가했습니다. 대체 연결은 Tailscale 설치 및 로그인이 필요합니다. 공용 TURN은 제공되지 않으며 모든 네트워크에서 연결을 보장하지 않습니다. 서명되지 않은 Windows x64 베타 버전입니다. [Tailscale](https://tailscale.com/download) · [WebRTC](INTERNET.md)
 
 ## 인터넷 지원 · 베타
 
 이전 버전을 종료한 후 ‘인터넷 지원’ → ‘초대 만들기’를 선택하세요. 전체 링크를 비공개로 보내거나 QR 코드를 스캔하고 기본 브라우저에서 연결을 요청하세요. 신원과 6자리 코드를 대조한 후 PC에서 보기 전용 또는 제어를 허용하세요. 거절, 만료, 종료 후에는 새 링크가 필요하며 자동으로 재연결되지 않습니다.
 
-<img src="screenshots/v05/pc-ko-wan.jpg" width="400" alt="인터넷 지원 · 베타 1"> <img src="screenshots/v05/pc-ko-link.jpg" width="400" alt="인터넷 지원 · 베타 2">
+<img src="screenshots/v06/pc-ko-wan.jpg" width="400" alt="인터넷 지원 · 베타 1"> <img src="screenshots/v06/pc-ko-link.jpg" width="400" alt="인터넷 지원 · 베타 2">
 
 고정 코드와 자동 재연결은 LAN 전용입니다. 인터넷 링크는 5분간 유효합니다.
 
@@ -22,7 +28,7 @@ GitHub Pages, ppng.io, Cloudflare STUN을 이용하며 상대와 서비스에 IP
 
 Windows 앱에서 네트워크 선택, 초대, 연결 기록을 정리했습니다. 8자리 초대 코드는 4자리씩, 6자리 확인 코드는 3자리씩 표시됩니다. 브라우저 상단에는 권한과 연결 끊기 버튼을, 하단에는 터치패드와 키보드, 리모컨을 배치했습니다.
 
-<img src="screenshots/v05/pc-ko-home.jpg" width="400" alt="내 기기"> <img src="screenshots/v04/pc-ko-confirm.jpg" width="400" alt="권한 확인">
+<img src="screenshots/v06/pc-ko-home.jpg" width="400" alt="내 기기"> <img src="screenshots/v04/pc-ko-confirm.jpg" width="400" alt="권한 확인">
 
 <img src="screenshots/v04/web-ko-pair.jpg" width="156" alt="페어링"> <img src="screenshots/v04/web-ko-confirm.jpg" width="156" alt="확인 코드"> <img src="screenshots/v04/web-ko-remote.jpg" width="156" alt="리모컨"> <img src="screenshots/v04/web-ko-keyboard.jpg" width="156" alt="키보드"> <img src="screenshots/v04/web-ko-settings.jpg" width="156" alt="더 보기">
 

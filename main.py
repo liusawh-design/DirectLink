@@ -3,7 +3,7 @@ from tkinter import ttk,messagebox
 from PIL import ImageTk
 import qrcode
 from i18n import CATALOGS, LANGUAGES, load_language, save_language
-from core import Host,addresses,adapters,local,Controls
+from core import tail_addresses,Host,addresses,adapters,local,Controls
 if sys.platform=='win32':
     import ctypes
     ctypes.windll.user32.SetProcessDPIAware()
@@ -41,7 +41,7 @@ class App:
         self.heading=u.label(self.bar,'',12,'#99adce',True,padx=u.p(25))
         self.menu=tk.Frame(self.bar,bg=NAV)
         self.menu.pack(fill='x',padx=u.p(12),pady=u.p(10))
-        u.label(self.bar,'WebRTC  /  v0.5.0',13,'#9caed2',face='Consolas',side='bottom',
+        u.label(self.bar,'WebRTC  /  v0.6.0',13,'#9caed2',face='Consolas',side='bottom',
                 padx=u.p(24),pady=(u.p(20),u.p(24)))
         self.selector=ttk.Combobox(self.bar,values=list(LANGUAGES.values()),state='readonly',
                                    width=12,font=u.font(14),style='Lang.TCombobox')
@@ -106,6 +106,8 @@ class App:
         self.draw()
     def help_key(self):
         ip=self.host.endpoint.split(':')[0]
+        if self.host.tail:
+            return 'tail_help'
         if ip.startswith('127.'):
             return 'help_local'
         if ip not in addresses():
@@ -139,7 +141,7 @@ class App:
         h=self.host
         u=self.ui
         p=u.p
-        if h.invitation:
+        if h.invitation or h.tail:
             self.tab=3
         elif h.session:
             self.tab=0
@@ -148,13 +150,13 @@ class App:
         self.root.title(self.t('title'))
         self.heading.configure(text=self.t('devices'))
         self.lang_label.configure(text='  '+self.t('language'))
-        state=(self.tab,self.lang,bool(h.session),bool(h.invitation),bool(h.runner))
+        state=(self.tab,self.lang,bool(h.session),bool(h.invitation),bool(h.runner),bool(h.tail))
         if state!=self.menu_state:
             self.menu_state=state
             for child in self.menu.winfo_children():child.destroy()
             for i,key in enumerate(('home','assist','history','wan')):
                 u.button(self.menu,self.t(key),lambda i=i:self.switch(i),'language' if i==3 else key,
-                         'selected' if i==self.tab else 'menu','top',bool((h.session or h.invitation) and i!=self.tab or i==3 and h.runner),True)
+                         'selected' if i==self.tab else 'menu','top',bool((h.session or h.invitation or h.tail) and i!=self.tab or i==3 and h.runner and not h.tail),True)
         self.update_status()
         for child in self.main.winfo_children():child.destroy()
         page=tk.Frame(self.main,bg=BG)
@@ -175,12 +177,14 @@ class App:
         if self.tab==1:self.assist_page(page)
         elif self.tab==2:self.history_page(page)
         elif h.session:self.session_page(page,h.session)
-        elif self.tab==3:self.online_page(page)
         elif h.runner:self.invite_page(page)
+        elif self.tab==3:self.online_page(page)
         else:self.home_page(page)
         if self.tab==3:
             note=h.info if h.info.startswith('wan_') or h.info=='capture_error' else 'wan_privacy'
-            u.label(page,self.t(note),13,GRAY if note=='wan_privacy' else INK,
+            if h.tail:
+                note='tail_help'
+            u.label(page,self.t(note),13,GRAY if note in ('wan_privacy','tail_help') else INK,
                     icon='shield',icon_size=17,wrap=551,pady=(p(17),0),padx=p(4))
         if not self.tab:
             note=h.info if h.info and not h.info.startswith('wan_') and not h.session and not h.saved else 'boundary'
@@ -269,7 +273,7 @@ class App:
             tk.Label(qrbox,image=self.qr,bg=WHITE,bd=0).pack()
         copy=tk.Frame(content,bg=WHITE)
         copy.pack(side='left',fill='x',expand=True)
-        u.label(copy,self.t('local_test' if testing else 'standby'),21,INK,True,wrap=300)
+        u.label(copy,'Tailscale' if h.tail else self.t('local_test' if testing else 'standby'),21,INK,True,wrap=300)
         if not testing:
             u.label(copy,self.t('scan'),14,GRAY,wrap=305,pady=(p(8),0))
         u.label(copy,url,16,BLUE,True,face='Consolas',pady=(p(5),p(21)))
@@ -284,7 +288,19 @@ class App:
         actions=u.row(card)
         u.button(actions,self.t('close'),lambda:asyncio.create_task(h.shutdown()),'stop','danger','right')
         u.button(actions,self.t('renew'),self.change_code,'refresh','quiet',gap=8)
-        u.button(actions,self.t('help_close' if self.help_open else 'help'),self.show_help,'help','link')
+        if h.tail:
+            def copy_link():
+                if self.host.runner and self.host.tail and not self.host.session:
+                    try:
+                        self.root.clipboard_clear()
+                        self.root.clipboard_append(url+'/#'+h.pin)
+                        copied.configure(text=self.t('wan_copied'))
+                    except tk.TclError:
+                        copied.configure(text=self.t('wan_clip'))
+            u.button(actions,self.t('wan_copy'),copy_link,'assist','link')
+            copied=u.label(card,'',14,GRAY,wrap=510,pady=(p(10),0))
+        else:
+            u.button(actions,self.t('help_close' if self.help_open else 'help'),self.show_help,'help','link')
         if self.help_open:
             panel=u.block(card,LIGHT,10,14,12,fill='x',pady=(p(14),0))
             u.label(panel,self.t(self.help_key()),14,INK,wrap=515)
@@ -301,6 +317,8 @@ class App:
             u.rule(card)
             actions=u.row(card)
             u.button(actions,self.t('wan_start'),self.start_online,'language',side='right')
+            u.button(actions,self.t('tail_start'),lambda:asyncio.create_task(self.start_tail()),'assist','quiet')
+            u.label(card,self.t('tail_note'),13,GRAY,wrap=540,pady=(p(12),0))
             return
         card=self.card(page)
         row=u.row(card)
@@ -326,6 +344,17 @@ class App:
                     result.configure(text=self.t('wan_clip'))
         u.button(actions,self.t('wan_copy'),copy_link,'assist')
         result=u.label(card,'',14,GRAY,wrap=540,pady=(p(10),0))
+
+    async def start_tail(self):
+        ips=tail_addresses()
+        if len(ips)!=1:
+            if messagebox.askyesno('Tailscale',self.t('tail_missing')):
+                webbrowser.open('https://tailscale.com/download')
+            return
+        try:
+            await self.host.start(ips[0],tail=True)
+        except (OSError, RuntimeError):
+            messagebox.showerror(self.t('start_error'),self.t('tail_help'))
 
     def start_online(self):
         try:
@@ -431,7 +460,7 @@ class App:
             self.host.auto=self.auto.get()
             self.host.fixed=self.fixed.get() or self.host.auto
             await self.host.start(self.ip.get())
-        except OSError as e:
+        except (OSError,RuntimeError) as e:
             messagebox.showerror(self.t('start_error'),self.t('port')+'\n'+str(e))
     def allow(self,s,m):
         try:
